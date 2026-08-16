@@ -1,0 +1,57 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                                   /::0=|   */
+/*   k_putnbr.c                                   ,: \"::::::.....   : +:0:   */
+/*                                                 #0 ,             :, ::@:   */
+/*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
+/*                                                  [':             $@ (::'   */
+/*   Created: 2026/08/15 01:06:19 by c0dekiwi      (@               {* :`@    */
+/*   Updated: 2026/08/15 02:08:20 by c0dekiwi       : : aziliz      ;* ::0}   */
+/*                                                  0 : whilebreak  '* ):@;   */
+/*                                                  O'  c0dekiwi     * ::0;   */
+/*                                                  O':           `  - {:@`   */
+/*                                                  )'  `,          .-,/:'}   */
+/*                                                  @'0.::::0:::::*'00;:'/    */
+/*                                                 :@+{000~~BW.K DM.R/@-      */
+/*                                                  \"`               $*      */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <unistd.h>
+
+int	k_putnbr_fd(long n, int fd)
+{
+	int	r;
+
+	r = 0;
+	if (n / 10)
+		r += k_putnbr_fd(n / 10, fd);
+	else if (n < 0)
+		r += write(fd, "-", 1);
+	if (n < 0)
+		r += write(fd, (char []){'0' - n % 10}, 1);
+	else
+		r += write(fd, (char []){'0' + n % 10}, 1);
+	return (r);
+}
+
+int	k_putunbr_fd(unsigned long n, int fd)
+{
+	int	r;
+
+	r = 0;
+	if (n / 10)
+		r += k_putunbr_fd(n / 10, fd);
+	r += write(fd, (char []){'0' + n % 10}, 1);
+	return (r);
+}
+
+int	k_putnbr(long n)
+{
+	return (k_putnbr_fd(n, 1));
+}
+
+int	k_putunbr(unsigned long n)
+{
+	return (k_putunbr_fd(n, 1));
+}
