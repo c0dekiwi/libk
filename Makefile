@@ -6,7 +6,7 @@
 #    By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0    #
 #                                                   [':             $@ (::'    #
 #    Created: 2026/08/15 00:56:06 by c0dekiwi      (@               {* :`@     #
-#    Updated: 2026/08/17 04:47:52 by c0dekiwi       : : aziliz      ;* ::0}    #
+#    Updated: 2026/08/17 05:17:21 by c0dekiwi       : : hazy        ;* ::0}    #
 #                                                   0 : whilebreak  '* ):@;    #
 #                                                   O'  c0dekiwi     * ::0;    #
 #                                                   O':           `  - {:@`    #
@@ -55,6 +55,7 @@ SRCF= \
 	k_putnbr_base_fd.c \
 	k_puthex.c \
 	k_putstr.c \
+	k_putpstr.c \
 	\
 	k_strlen.c \
 	k_strcmp.c \

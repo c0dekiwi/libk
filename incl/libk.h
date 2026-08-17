@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/15 02:12:26 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/17 05:02:01 by c0dekiwi       : : adeliz      ;* ::0}   */
+/*   Updated: 2026/08/17 05:15:09 by c0dekiwi       : : adeliz      ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -67,6 +67,10 @@ int		k_puthex(unsigned long h);
 
 int		k_putstr_fd(char *str, int fd);
 int		k_putstr(char *str);
+int		k_putnstr_fd(char *str, size_t n, int fd);
+int		k_putnstr(char *str, size_t n);
+int		k_putpstr_fd(char *str, int (*non_print)(char), fd);
+int		k_putpstr(char *str, int (*non_print)(char));
 
 size_t	k_strlen(char *str);
 size_t	k_strnlen(char *str, size_t maxlen);
