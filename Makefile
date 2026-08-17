@@ -6,7 +6,7 @@
 #    By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0    #
 #                                                   [':             $@ (::'    #
 #    Created: 2026/08/15 00:56:06 by c0dekiwi      (@               {* :`@     #
-#    Updated: 2026/08/17 15:47:19 by c0dekiwi       : : hazy        ;* ::0}    #
+#    Updated: 2026/08/17 15:49:17 by c0dekiwi       : : aziliz      ;* ::0}    #
 #                                                   0 : whilebreak  '* ):@;    #
 #                                                   O'  c0dekiwi     * ::0;    #
 #                                                   O':           `  - {:@`    #
@@ -52,6 +52,7 @@ SRCF= \
 	k_putchar.c \
 	k_putdot.c \
 	\
+	k_baselen.c \
 	k_nbrlen.c \
 	k_putnbr.c \
 	k_putnbr_base.c \
