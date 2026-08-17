@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/15 02:12:26 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/17 14:51:45 by c0dekiwi       : : adeliz      ;* ::0}   */
+/*   Updated: 2026/08/17 15:11:22 by c0dekiwi       : : adeliz      ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -55,14 +55,21 @@ int		k_putdot(char c);
 
 size_t	k_baselen(char *base);
 
-int		k_putnbr_fd(long n, int fd);
+int		k_nbrlen(long n);
+int		k_nbrlen_base(long n, char *base);
 int		k_putnbr(long n);
-int		k_putunbr_base_fd(unsigned long n, char *base, int fd);
+int		k_putnbr_fd(long n, int fd);
+int		k_putnbr_base(long n, char *base)
+int		k_putnbr_base_fd(unsigned long n, char *base, int fd);
 
-int		k_putunbr_fd(unsigned long n, int fd);
+int		k_unbrlen(unsigned long n);
+int		k_unbrlen_base(unsigned long u, char *base);
 int		k_putunbr(unsigned long n);
+int		k_putunbr_fd(unsigned long n, int fd);
+int		k_putunbr_base(unsigned long n, char *base);
 int		k_putunbr_base_fd(unsigned long n, char *base, int fd);
 
+int		k_hexlen(unsigned long h);
 int		k_puthex_fd(unsigned long h, int fd);
 int		k_puthex(unsigned long h);
 
