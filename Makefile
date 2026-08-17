@@ -6,7 +6,7 @@
 #    By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0    #
 #                                                   [':             $@ (::'    #
 #    Created: 2026/08/15 00:56:06 by c0dekiwi      (@               {* :`@     #
-#    Updated: 2026/08/17 03:59:03 by c0dekiwi       : : adeliz      ;* ::0}    #
+#    Updated: 2026/08/17 04:47:52 by c0dekiwi       : : aziliz      ;* ::0}    #
 #                                                   0 : whilebreak  '* ):@;    #
 #                                                   O'  c0dekiwi     * ::0;    #
 #                                                   O':           `  - {:@`    #
@@ -69,6 +69,8 @@ SRCF= \
 	k_count_words.c \
 	k_split.c \
 	\
+	k_filelen.c \
+	\
 	$(addprefix string_view/, \
 		k_strtosv.c \
 		k_sv_split.c \
@@ -80,6 +82,7 @@ SRCF= \
 	$(addprefix string_builder/, \
 		k_strtosb.c \
 		k_sb_resize.c \
+		k_read_entire_file.c \
 	) \
 	\
 	$(addprefix printf/, \
