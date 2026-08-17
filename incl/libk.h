@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/15 02:12:26 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/17 15:11:22 by c0dekiwi       : : adeliz      ;* ::0}   */
+/*   Updated: 2026/08/17 17:31:08 by c0dekiwi       : : hazy        ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -59,7 +59,7 @@ int		k_nbrlen(long n);
 int		k_nbrlen_base(long n, char *base);
 int		k_putnbr(long n);
 int		k_putnbr_fd(long n, int fd);
-int		k_putnbr_base(long n, char *base)
+int		k_putnbr_base(long n, char *base);
 int		k_putnbr_base_fd(unsigned long n, char *base, int fd);
 
 int		k_unbrlen(unsigned long n);
@@ -112,6 +112,8 @@ long	k_filelen(char *filepath);
 
 //	<< libk
 //	>> libk_printf
+
+int		k_printf(char *format, ...);
 
 //	<< libk_printf
 

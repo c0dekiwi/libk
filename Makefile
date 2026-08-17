@@ -6,7 +6,7 @@
 #    By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0    #
 #                                                   [':             $@ (::'    #
 #    Created: 2026/08/15 00:56:06 by c0dekiwi      (@               {* :`@     #
-#    Updated: 2026/08/17 15:49:17 by c0dekiwi       : : aziliz      ;* ::0}    #
+#    Updated: 2026/08/17 17:37:48 by c0dekiwi       : : adeliz      ;* ::0}    #
 #                                                   0 : whilebreak  '* ):@;    #
 #                                                   O'  c0dekiwi     * ::0;    #
 #                                                   O':           `  - {:@`    #
@@ -91,6 +91,13 @@ SRCF= \
 	) \
 	\
 	$(addprefix printf/, \
+		k_printf.c \
+		kint_printf_parse_arg.c \
+		kint_printf_print_arg.c \
+		kint_printf_print_based.c \
+		kint_printf_print_integer.c \
+		kint_printf_print_string.c \
+		kint_printf_utils.c \
 	)
 SRCS=$(patsubst %, $(SRCD)/%, $(SRCF))
 
