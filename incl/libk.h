@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/15 02:12:26 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/17 05:22:58 by c0dekiwi       : : hazy        ;* ::0}   */
+/*   Updated: 2026/08/17 05:28:08 by c0dekiwi       : : aziliz      ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -22,9 +22,6 @@
 
 # include <stddef.h>
 # include <stdbool.h>
-
-# include "libk_sv.h"
-# include "libk_sb.h"
 
 //	>> libk
 
@@ -103,22 +100,6 @@ char	**k_split(char *str, bool (*is_sep)(int));
 long	k_filelen(char *filepath);
 
 //	<< libk
-//	>> libk_sv
-
-t_ksv	k_strtosv(char *str);
-size_t	k_sv_trim_start(t_ksv *sv, bool (*cond)(int));
-size_t	k_sv_trim_end(t_ksv *sv, bool (*cond)(int));
-size_t	k_sv_trim(t_ksv *sv, bool (*cond)(int));
-
-//	<< libk_sv
-//	>> libk_sb
-
-t_ksb	k_strtosb(char *str);
-t_ksb	*k_sb_resize(t_ksb *sb, size_t new_cap);
-t_ksb	*k_sb_extend(t_ksb *sb, size_t extended_cap);
-t_ksb	k_read_entire_file(char *filepath);
-
-//	<< libk_sb
 //	>> libk_printf
 
 //	<< libk_printf

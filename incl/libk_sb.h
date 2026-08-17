@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/16 03:24:27 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/16 18:24:50 by c0dekiwi       : : adeliz      ;* ::0}   */
+/*   Updated: 2026/08/17 05:27:21 by c0dekiwi       : : aziliz      ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -30,5 +30,10 @@ typedef struct s_k_string_builder
 }	t_k_string_builder;
 
 typedef t_k_string_builder	t_ksb;
+
+t_ksb	k_strtosb(char *str);
+t_ksb	*k_sb_resize(t_ksb *sb, size_t new_cap);
+t_ksb	*k_sb_extend(t_ksb *sb, size_t extended_cap);
+t_ksb	k_read_entire_file(char *filepath);
 
 #endif // LIBK_SB_H
