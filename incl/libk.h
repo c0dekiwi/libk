@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/15 02:12:26 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/17 04:50:55 by c0dekiwi       : : aziliz      ;* ::0}   */
+/*   Updated: 2026/08/17 05:02:01 by c0dekiwi       : : adeliz      ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -32,8 +32,8 @@ bool	k_isdigit(int c);
 bool	k_isodigit(int c);
 bool	k_isxdigit(int c);
 bool	k_islower(int c);
-bool	k_isupper(int c);
 bool	k_isalpha(int c);
+bool	k_isupper(int c);
 bool	k_isalnum(int c);
 bool	k_isblank(int c);
 bool	k_isspace(int c);
@@ -51,6 +51,8 @@ void	*k_memdup(void *src, size_t size);
 
 int		k_putchar_fd(char c, int fd);
 int		k_putchar(char c);
+int		k_putdot_fd(char c, int fd);
+int		k_putdot(char c);
 
 int		k_putnbr_fd(long n, int fd);
 int		k_putnbr(long n);
