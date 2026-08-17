@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/15 02:12:26 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/17 14:28:39 by c0dekiwi       : : adeliz      ;* ::0}   */
+/*   Updated: 2026/08/17 14:51:45 by c0dekiwi       : : adeliz      ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -52,6 +52,8 @@ int		k_putnchar_fd(char c, size_t n, int fd);
 int		k_putnchar(char c, size_t n);
 int		k_putdot_fd(char c, int fd);
 int		k_putdot(char c);
+
+size_t	k_baselen(char *base);
 
 int		k_putnbr_fd(long n, int fd);
 int		k_putnbr(long n);
