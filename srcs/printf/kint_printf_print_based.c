@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/17 17:21:34 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/18 23:59:49 by c0dekiwi       : : aziliz      ;* ::0}   */
+/*   Updated: 2026/08/19 00:03:59 by c0dekiwi       : : hazy        ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -19,19 +19,14 @@
 
 #include "k_printf.h"
 
-bool	k_islower(int c);
-int		k_putstr(char *str);
-int		k_putunbr_base(unsigned long u, char *base);
-int		print_uint(t_printf_arg *arg, va_list *args, char *base);
-
+bool				k_islower(int c);
+int					k_putstr(char *str);
+int					k_putunbr_base(unsigned long u, char *base);
 int					k_putnchar(char c, size_t n);
 int					k_unbrlen_base(unsigned long u, char *base);
-int					k_putnbr(long n);
-int					k_putunbr_base(unsigned long u, char *base);
-long long			get_value_i(t_printf_arg_length length, va_list *args);
 unsigned long long	get_value_u(t_printf_arg_length length, va_list *args);
-void	clean_flags_uint(t_printf_arg *arg);
-size_t	k_strlen(char *str);
+void				clean_flags_uint(t_printf_arg *arg);
+size_t				k_strlen(char *str);
 
 int	print_based(t_printf_arg *arg,
 		unsigned long long val, char *base, char *hash)
