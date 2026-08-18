@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/17 17:15:09 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/17 17:39:42 by c0dekiwi       : : adeliz      ;* ::0}   */
+/*   Updated: 2026/08/18 22:14:21 by c0dekiwi       : : aziliz      ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -26,7 +26,7 @@ int					k_putunbr_base(unsigned long u, char *base);
 long long			get_value_i(t_printf_arg_length length, va_list *args);
 unsigned long long	get_value_u(t_printf_arg_length length, va_list *args);
 
-static void	clean_flags_uint(t_printf_arg *arg)
+void	clean_flags_uint(t_printf_arg *arg)
 {
 	if (arg->flags & FLAG_SIGN)
 		arg->flags &= ~FLAG_SPACE;
