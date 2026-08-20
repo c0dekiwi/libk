@@ -6,7 +6,7 @@
 #    By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0    #
 #                                                   [':             $@ (::'    #
 #    Created: 2026/08/15 00:56:06 by c0dekiwi      (@               {* :`@     #
-#    Updated: 2026/08/20 16:09:34 by c0dekiwi       : : aziliz      ;* ::0}    #
+#    Updated: 2026/08/20 16:30:58 by c0dekiwi       : : adeliz      ;* ::0}    #
 #                                                   0 : whilebreak  '* ):@;    #
 #                                                   O'  c0dekiwi     * ::0;    #
 #                                                   O':           `  - {:@`    #
@@ -50,6 +50,7 @@ SRCF= \
 	k_memdup.c \
 	\
 	k_calloc.c \
+	k_realloc.c \
 	\
 	k_putchar.c \
 	k_putdot.c \
