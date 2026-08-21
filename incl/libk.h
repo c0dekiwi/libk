@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/15 02:12:26 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/20 16:31:33 by c0dekiwi       : : adeliz      ;* ::0}   */
+/*   Updated: 2026/08/21 23:11:23 by c0dekiwi       : : hazy        ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -117,6 +117,7 @@ long	k_filelen(char *filepath);
 //	>> libk_printf
 
 int		k_printf(char *format, ...);
+int		k_fprintf(int fd, char *format, ...);
 
 //	<< libk_printf
 

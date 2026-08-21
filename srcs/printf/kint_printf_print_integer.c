@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/17 17:15:09 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/18 22:14:21 by c0dekiwi       : : aziliz      ;* ::0}   */
+/*   Updated: 2026/08/21 23:07:00 by c0dekiwi       : : aziliz      ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -19,10 +19,10 @@
 
 #include "k_printf.h"
 
-int					k_putnchar(char c, size_t n);
-int					k_unbrlen_base(unsigned long u, char *base);
-int					k_putnbr(long n);
-int					k_putunbr_base(unsigned long u, char *base);
+int					k_putnchar_fd(char c, size_t n, int fd);
+int					k_unbrlen(unsigned long u);
+int					k_putnbr_fd(long n, int fd);
+int					k_putunbr_fd(unsigned long u, int fd);
 long long			get_value_i(t_printf_arg_length length, va_list *args);
 unsigned long long	get_value_u(t_printf_arg_length length, va_list *args);
 
@@ -34,7 +34,7 @@ void	clean_flags_uint(t_printf_arg *arg)
 		arg->flags &= ~FLAG_ZERO;
 }
 
-int	print_uint(t_printf_arg *arg, va_list *args, char *base)
+int	print_uint(int fd, t_printf_arg *arg, va_list *args)
 {
 	unsigned long long	val;
 	int					ret;
@@ -44,29 +44,29 @@ int	print_uint(t_printf_arg *arg, va_list *args, char *base)
 	clean_flags_uint(arg);
 	val = get_value_u(arg->length, args);
 	ret = 0;
-	len = k_unbrlen_base(val, base);
+	len = k_unbrlen(val);
 	pre = len;
 	if (arg->flags & FLAG_IS_PRECISION && arg->precision > len)
 		pre = arg->precision;
 	if (!(arg->flags & FLAG_LEFT_JUSTIFY)
 		&& arg->flags & FLAG_IS_WIDTH && arg->width > pre)
-		ret += k_putnchar(' ' + ('0' - ' ') * !!(arg->flags & FLAG_ZERO),
-				arg->width - pre);
+		ret += k_putnchar_fd(' ' + ('0' - ' ') * !!(arg->flags & FLAG_ZERO),
+				arg->width - pre, fd);
 	if (arg->flags & FLAG_IS_PRECISION && arg->precision > len)
-		ret += k_putnchar('0', arg->precision - len);
-	ret += k_putunbr_base(val, base);
+		ret += k_putnchar_fd('0', arg->precision - len, fd);
+	ret += k_putunbr_fd(val, fd);
 	if (arg->flags & FLAG_LEFT_JUSTIFY
 		&& arg->flags & FLAG_IS_WIDTH && arg->width > pre)
-		ret += k_putnchar(' ', arg->width - pre);
+		ret += k_putnchar_fd(' ', arg->width - pre, fd);
 	return (ret);
 }
 
 // '-' '+' ' ' '0'
-int	print_int(t_printf_arg *arg, va_list *args)
+int	print_int(int fd, t_printf_arg *arg, va_list *args)
 {
 	long long	val;
 
 	clean_flags_uint(arg);
 	val = get_value_i(arg->length, args);
-	return (k_putnbr(val));
+	return (k_putnbr_fd(val, fd));
 }

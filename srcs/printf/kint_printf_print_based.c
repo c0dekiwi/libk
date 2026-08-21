@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/17 17:21:34 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/19 00:03:59 by c0dekiwi       : : hazy        ;* ::0}   */
+/*   Updated: 2026/08/21 23:24:44 by c0dekiwi       : : hazy        ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -20,15 +20,15 @@
 #include "k_printf.h"
 
 bool				k_islower(int c);
-int					k_putstr(char *str);
-int					k_putunbr_base(unsigned long u, char *base);
-int					k_putnchar(char c, size_t n);
+int					k_putstr_fd(char *str, int fd);
+int					k_putunbr_base_fd(unsigned long u, char *base, int fd);
+int					k_putnchar_fd(char c, size_t n, int fd);
 int					k_unbrlen_base(unsigned long u, char *base);
 unsigned long long	get_value_u(t_printf_arg_length length, va_list *args);
 void				clean_flags_uint(t_printf_arg *arg);
 size_t				k_strlen(char *str);
 
-int	print_based(t_printf_arg *arg,
+int	print_based(int fd, t_printf_arg *arg,
 		unsigned long long val, char *base, char *hash)
 {
 	int	ret;
@@ -43,56 +43,56 @@ int	print_based(t_printf_arg *arg,
 	pre += !!(arg->flags & FLAG_HASH) * k_strlen(hash);
 	if (!(arg->flags & FLAG_LEFT_JUSTIFY) && !(arg->flags & FLAG_ZERO)
 		&& arg->flags & FLAG_IS_WIDTH && arg->width > pre)
-		ret += k_putnchar(' ', arg->width - pre);
+		ret += k_putnchar_fd(' ', arg->width - pre, fd);
 	if (arg->flags & FLAG_HASH)
-		ret += k_putstr(hash);
+		ret += k_putstr_fd(hash, fd);
 	if (arg->flags & FLAG_ZERO && arg->flags & FLAG_IS_WIDTH
 		&& arg->width > pre)
-		ret += k_putnchar('0', arg->width - pre);
+		ret += k_putnchar_fd('0', arg->width - pre, fd);
 	if (arg->flags & FLAG_IS_PRECISION && arg->precision > len)
-		ret += k_putnchar('0', arg->precision - len);
-	ret += k_putunbr_base(val, base);
+		ret += k_putnchar_fd('0', arg->precision - len, fd);
+	ret += k_putunbr_base_fd(val, base, fd);
 	if (arg->flags & FLAG_LEFT_JUSTIFY && arg->flags & FLAG_IS_WIDTH
 		&& arg->width > pre)
-		ret += k_putnchar(' ', arg->width - pre);
+		ret += k_putnchar_fd(' ', arg->width - pre, fd);
 	return (ret);
 }
 
 // '-' '+' ' ' '#' '0'
-int	print_octal(t_printf_arg *arg, va_list *args)
+int	print_octal(int fd, t_printf_arg *arg, va_list *args)
 {
 	unsigned long long	val;
 
 	clean_flags_uint(arg);
 	val = get_value_u(arg->length, args);
 	if (k_unbrlen_base(val, K_PRINTF_OCT) < arg->precision)
-		return (print_based(arg, val, K_PRINTF_OCT, ""));
-	return (print_based(arg, val, K_PRINTF_OCT, "0"));
+		return (print_based(fd, arg, val, K_PRINTF_OCT, ""));
+	return (print_based(fd, arg, val, K_PRINTF_OCT, "0"));
 }
 
 // '-' '+' ' ' '#' '0'
-int	print_hex(t_printf_arg *arg, va_list *args)
+int	print_hex(int fd, t_printf_arg *arg, va_list *args)
 {
 	unsigned long long	val;
 
 	clean_flags_uint(arg);
 	val = get_value_u(arg->length, args);
 	if (k_islower(arg->arg[arg->size - 1]))
-		return (print_based(arg, val, K_PRINTF_LHEX, "0x"));
-	return (print_based(arg, val, K_PRINTF_UHEX, "0x"));
+		return (print_based(fd, arg, val, K_PRINTF_LHEX, "0x"));
+	return (print_based(fd, arg, val, K_PRINTF_UHEX, "0x"));
 }
 
 // '-' '+' ' ' '0'
-int	print_pointer(t_printf_arg *arg, va_list *args)
+int	print_pointer(int fd, t_printf_arg *arg, va_list *args)
 {
 	unsigned long long	val;
 
 	clean_flags_uint(arg);
-	val = get_value_u(arg->length, args);
+	val = get_value_u(E_LEN_LONGERF, args);
 	arg->flags |= FLAG_HASH;
 	if (arg->flags & FLAG_SIGN)
-		return (print_based(arg, val, K_PRINTF_LHEX, "+0x"));
+		return (print_based(fd, arg, val, K_PRINTF_LHEX, "+0x"));
 	if (arg->flags & FLAG_SPACE)
-		return (print_based(arg, val, K_PRINTF_LHEX, " 0x"));
-	return (print_based(arg, val, K_PRINTF_LHEX, "0x"));
+		return (print_based(fd, arg, val, K_PRINTF_LHEX, " 0x"));
+	return (print_based(fd, arg, val, K_PRINTF_LHEX, "0x"));
 }

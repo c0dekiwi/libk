@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/17 14:50:24 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/17 17:29:10 by c0dekiwi       : : hazy        ;* ::0}   */
+/*   Updated: 2026/08/21 22:57:19 by c0dekiwi       : : aziliz      ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -20,7 +20,7 @@
 #include "k_printf.h"
 
 int			parse_arg(char **format, t_printf_arg *arg);
-int			print_arg(t_printf_arg *arg, va_list *args);
+int			print_arg(int fd, t_printf_arg *arg, va_list *args);
 
 //	printf(
 //		"ARG: %s\n"
@@ -55,7 +55,36 @@ int	k_printf(char *format, ...)
 			if (arg.format == E_FORMAT_LOG)
 				*((int *)va_arg(args, int *)) = ret;
 			else
-				ret += print_arg(&arg, &args);
+				ret += print_arg(1, &arg, &args);
+		}
+	}
+	va_end(args);
+	return (ret);
+}
+
+int	k_fprintf(int fd, char *format, ...)
+{
+	va_list			args;
+	size_t			i;
+	int				ret;
+	t_printf_arg	arg;
+
+	va_start(args, format);
+	ret = 0;
+	while (*format)
+	{
+		i = 0;
+		while (format[i] && format[i] != K_PRINTF_ESC_CHAR)
+			i++;
+		ret += write(fd, format, i);
+		format += i + !!format[i];
+		if (*format)
+		{
+			parse_arg(&format, &arg);
+			if (arg.format == E_FORMAT_LOG)
+				*((int *)va_arg(args, int *)) = ret;
+			else
+				ret += print_arg(fd, &arg, &args);
 		}
 	}
 	va_end(args);

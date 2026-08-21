@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/17 17:26:41 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/17 17:40:07 by c0dekiwi       : : hazy        ;* ::0}   */
+/*   Updated: 2026/08/21 23:08:05 by c0dekiwi       : : adeliz      ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -19,19 +19,19 @@
 
 #include "k_printf.h"
 
-int	k_putchar(char c);
-int	k_putstr(char *str);
+int	k_putchar_fd(char c, int fd);
+int	k_putstr_fd(char *str, int fd);
 
 // '-'
-int	print_char(t_printf_arg *arg, va_list *args)
+int	print_char(int fd, t_printf_arg *arg, va_list *args)
 {
 	(void)arg;
-	return (k_putchar((char)va_arg(*args, int)));
+	return (k_putchar_fd((char)va_arg(*args, int), fd));
 }
 
 // '-'
-int	print_string(t_printf_arg *arg, va_list *args)
+int	print_string(int fd, t_printf_arg *arg, va_list *args)
 {
 	(void)arg;
-	return (k_putstr((char *)va_arg(*args, char *)));
+	return (k_putstr_fd((char *)va_arg(*args, char *), fd));
 }

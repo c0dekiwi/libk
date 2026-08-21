@@ -6,7 +6,7 @@
 /*   By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0   */
 /*                                                  [':             $@ (::'   */
 /*   Created: 2026/08/17 04:05:16 by c0dekiwi      (@               {* :`@    */
-/*   Updated: 2026/08/17 04:49:36 by c0dekiwi       : : adeliz      ;* ::0}   */
+/*   Updated: 2026/08/21 22:51:53 by c0dekiwi       : : aziliz      ;* ::0}   */
 /*                                                  0 : whilebreak  '* ):@;   */
 /*                                                  O'  c0dekiwi     * ::0;   */
 /*                                                  O':           `  - {:@`   */
@@ -26,7 +26,7 @@
 long	k_filelen(char *filepath);
 t_ksb	*k_sb_resize(t_ksb *sb, size_t new_cap);
 
-t_ksb	k_read_entire_file(char *filepath)
+t_ksb	k_read_entire_file(char *filepath, int oflags)
 {
 	t_ksb	sb;
 	int		fd;
@@ -36,7 +36,7 @@ t_ksb	k_read_entire_file(char *filepath)
 	flen = k_filelen(filepath);
 	if (flen <= 0)
 		return ((t_ksb){0});
-	fd = open(filepath, O_RDONLY);
+	fd = open(filepath, oflags);
 	if (fd < 0)
 		return ((t_ksb){0});
 	sb = (t_ksb){0};
