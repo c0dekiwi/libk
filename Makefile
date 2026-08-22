@@ -6,7 +6,7 @@
 #    By: c0dekiwi <c0dekiwi.dev@proton.me>         +@ : ft_mage_noir|* :::0    #
 #                                                   [':             $@ (::'    #
 #    Created: 2026/08/15 00:56:06 by c0dekiwi      (@               {* :`@     #
-#    Updated: 2026/08/20 16:30:58 by c0dekiwi       : : adeliz      ;* ::0}    #
+#    Updated: 2026/08/22 03:05:14 by c0dekiwi       : : hazy        ;* ::0}    #
 #                                                   0 : whilebreak  '* ):@;    #
 #                                                   O'  c0dekiwi     * ::0;    #
 #                                                   O':           `  - {:@`    #
@@ -89,6 +89,7 @@ SRCF= \
 	\
 	$(addprefix string_builder/, \
 		k_strtosb.c \
+		k_sb_free.c \
 		k_sb_resize.c \
 		k_read_entire_file.c \
 	) \
