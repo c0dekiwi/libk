@@ -32,6 +32,11 @@ int	print_char(int fd, t_printf_arg *arg, va_list *args)
 // '-'
 int	print_string(int fd, t_printf_arg *arg, va_list *args)
 {
+	char	*str;
+
 	(void)arg;
-	return (k_putstr_fd((char *)va_arg(*args, char *), fd));
+	str = (char *)va_arg(*args, char *);
+	if (!str)
+		str = "(null)";
+	return (k_putstr_fd(str, fd));
 }
