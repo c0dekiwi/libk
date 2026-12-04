@@ -37,7 +37,7 @@ long	k_atol(char *str)
 	n = 0;
 	while (k_isdigit(*str))
 	{
-		tmp = n * 10 + (*(str++) + '0');
+		tmp = n * 10 + (*(str++) - '0');
 		if ((s > 0 && tmp < n)
 			|| (s < 0 && tmp & ~(1l << (sizeof(1l) - 1)) && tmp < n))
 		{
