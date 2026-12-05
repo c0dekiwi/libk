@@ -22,12 +22,13 @@
 #include "libk_sb.h"
 
 void	*k_memcpy(void *dest, void *src, size_t size);
+void	*k_calloc(size_t n, size_t size);
 
 t_ksb	*k_sb_resize(t_ksb *sb, size_t new_cap)
 {
 	void	*mem;
 
-	mem = malloc(new_cap * sizeof(*sb->str));
+	mem = k_calloc(new_cap + 1, sizeof(*sb->str));
 	if (!mem)
 		return (NULL);
 	if (new_cap < sb->len)

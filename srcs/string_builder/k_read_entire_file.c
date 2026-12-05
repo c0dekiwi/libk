@@ -40,7 +40,8 @@ t_ksb	k_read_entire_file(char *filepath, int oflags)
 	if (fd < 0)
 		return ((t_ksb){0});
 	sb = (t_ksb){0};
-	k_sb_resize(&sb, flen);
+	if (!k_sb_resize(&sb, flen))
+		return ((t_ksb){0});
 	rd = 1;
 	while (sb.str && rd > 0)
 	{
