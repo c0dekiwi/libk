@@ -43,6 +43,7 @@ char	**k_split(char *str, bool (*is_sep)(int))
 	split = malloc((k_count_words(str, is_sep) + 2) * sizeof(*split));
 	if (!split)
 		return (NULL);
+	s = 0;
 	while (*str)
 	{
 		while (is_sep(*str))
