@@ -26,7 +26,7 @@ size_t	k_count_words(char *str, bool (*is_word)(int))
 	wc = 0;
 	while (*str)
 	{
-		while (!is_word(*str))
+		while (*str && !is_word(*str))
 			++str;
 		if (*str)
 			++wc;
