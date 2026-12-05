@@ -22,6 +22,7 @@
 
 size_t	k_count_words(char *str, bool (*is_word)(int));
 char	*k_strndup(char *src, size_t n);
+void	*k_calloc(size_t n, size_t size);
 
 void	k_split_free(char ***split)
 {
@@ -29,7 +30,10 @@ void	k_split_free(char ***split)
 
 	i = 0;
 	while ((*split)[i])
+	{
 		free((*split)[i]);
+		++i;
+	}
 	free(*split);
 	*split = NULL;
 }
@@ -40,7 +44,7 @@ char	**k_split(char *str, bool (*is_sep)(int))
 	size_t	i;
 	size_t	s;
 
-	split = malloc((k_count_words(str, is_sep) + 2) * sizeof(*split));
+	split = k_calloc(k_count_words(str, is_sep) + 2, sizeof(*split));
 	if (!split)
 		return (NULL);
 	s = 0;
@@ -53,6 +57,7 @@ char	**k_split(char *str, bool (*is_sep)(int))
 			++i;
 		if (i)
 			split[s++] = k_strndup(str, i);
+		split[s] = NULL;
 		if (i && !split[s - 1])
 		{
 			k_split_free(&split);
