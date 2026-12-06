@@ -23,6 +23,8 @@ size_t	k_strlen(char *str)
 {
 	size_t	len;
 
+	if (!str)
+		return (0);
 	len = 0;
 	while (str[len])
 		++len;
@@ -33,6 +35,8 @@ size_t	k_strnlen(char *str, size_t maxlen)
 {
 	size_t	len;
 
+	if (!str)
+		return (0);
 	len = 0;
 	while (len < maxlen && str[len])
 		++len;
@@ -43,6 +47,8 @@ size_t	k_strwlen(char *str, bool (*is_word)(int))
 {
 	size_t	len;
 
+	if (!str || !is_word)
+		return (0);
 	len = 0;
 	while (is_word(str[len]))
 		++len;

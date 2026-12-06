@@ -27,6 +27,8 @@ char	*k_strstr(char *str, char *to_find)
 {
 	size_t	tflen;
 
+	if (!str)
+		return (NULL);
 	tflen = k_strlen(to_find);
 	if (!tflen)
 		return (str);
