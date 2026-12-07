@@ -31,16 +31,16 @@ t_ksb	k_read_entire_file(char *filepath, int oflags)
 	t_ksb	sb;
 	int		fd;
 	int		rd;
-	size_t	flen;
+	long	flen;
 
 	flen = k_filelen(filepath);
-	if (flen <= 0)
+	if (flen < 0)
 		return ((t_ksb){0});
 	fd = open(filepath, oflags);
 	if (fd < 0)
 		return ((t_ksb){0});
 	sb = (t_ksb){0};
-	if (!k_sb_resize(&sb, flen))
+	if (!k_sb_resize(&sb, (size_t)flen))
 		return ((t_ksb){0});
 	rd = 1;
 	while (sb.str && rd > 0)

@@ -36,14 +36,14 @@ long	k_filelen(char *filepath)
 	while (rd)
 	{
 		rd = read(fd, buf, 100000);
-		filesize += rd;
-		if (rd < 0 || filesize & ((long)1 << (sizeof(long) - 1)))
+		if (rd < 0 || filesize + rd < filesize)
 		{
 			close(fd);
 			if (!(rd < 0))
 				errno = EOVERFLOW;
 			return (-1);
 		}
+		filesize += rd;
 	}
 	close(fd);
 	return (filesize);
