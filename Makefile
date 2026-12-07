@@ -119,7 +119,7 @@ PDONE=echo -e ' \033[38;5;76m[DONE]\033[0m'
 $(OBJD)/%.o: $(SRCD)/%.c $(INCL)
 	@$(PNAME)
 	@echo -en '\033[38;5;67mCompiling: \033[0m'$(basename $(notdir $<))
-	@$(CC) $(CFLAGS) -I$(INCD) -c $< -o $@
+	@$(CC) $(CFLAGS) -I$(INCD) -c $< -o $@ -ggdb
 	@$(PDONE)
 
 $(LIBK): $(OBJS)
