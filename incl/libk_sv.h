@@ -32,8 +32,12 @@ typedef struct s_libk_string_view
 typedef t_libk_string_view	t_ksv;
 
 t_ksv	k_strtosv(char *str);
+
 size_t	k_sv_trim_start(t_ksv *sv, bool (*cond)(int));
 size_t	k_sv_trim_end(t_ksv *sv, bool (*cond)(int));
 size_t	k_sv_trim(t_ksv *sv, bool (*cond)(int));
+
+size_t	k_sv_trim_nstart(t_ksv *sv, size_t n)
+size_t	k_sv_trim_nend(t_ksv *sv, size_t n);
 
 #endif // LIBK_SV_H

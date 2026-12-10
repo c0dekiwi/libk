@@ -21,6 +21,16 @@
 
 #include "libk_sv.h"
 
+size_t	k_sv_trim_nend(t_ksv *sv, size_t n)
+{
+	if (!sv->str || !sv->len)
+		return (0);
+	if (n > sv->len)
+		n = sv->len;
+	sv->len -= n;
+	return (n);
+}
+
 size_t	k_sv_trim_end(t_ksv *sv, bool (*cond)(int))
 {
 	size_t	n;

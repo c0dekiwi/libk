@@ -21,7 +21,18 @@
 
 #include "libk_sv.h"
 
-size_t	k_sv_trom_start(t_ksv *sv, bool (*cond)(int))
+size_t	k_sv_trim_nstart(t_ksv *sv, size_t n)
+{
+	if (!sv->str || !sv->len)
+		return (0);
+	if (n > sv->len)
+		n = sv->len;
+	sv->str += n;
+	sv->len -= n;
+	return (n);
+}
+
+size_t	k_sv_trim_start(t_ksv *sv, bool (*cond)(int))
 {
 	size_t	n;
 
