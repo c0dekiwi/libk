@@ -20,6 +20,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <stdlib.h>
+#include <sys/stat.h>
 
 #include "libk_sb.h"
 
@@ -28,29 +29,31 @@ t_ksb	*k_sb_resize(t_ksb *sb, size_t new_cap);
 
 t_ksb	k_read_entire_file(char *filepath, int oflags)
 {
-	t_ksb	sb;
-	int		fd;
-	int		rd;
-	long	flen;
+	t_ksb		file_content;
+	int			file_fd;
+	int			read_n;
+	struct stat	file_stats;
 
-	flen = k_filelen(filepath);
-	if (flen < 0)
+	file_fd = open(filepath, oflags);
+	if (file_fd < 0)
 		return ((t_ksb){0});
-	fd = open(filepath, oflags);
-	if (fd < 0)
-		return ((t_ksb){0});
-	sb = (t_ksb){0};
-	if (!k_sb_resize(&sb, (size_t)flen))
-		return ((t_ksb){0});
-	rd = 1;
-	while (sb.str && rd > 0)
+	fstat(file_fd, &file_stats);
+	file_content = (t_ksb){0};
+	if (!k_sb_resize(&file_content, file_stats.st_size))
 	{
-		rd = read(fd, &sb.str[sb.len], flen - sb.len);
-		sb.len += rd;
+		close(file_fd);
+		return ((t_ksb){0});
 	}
-	close(fd);
-	if (rd == 0)
-		return (sb);
-	free(sb.str);
+	read_n = 1;
+	while (read_n > 0)
+	{
+		read_n = read(file_fd, &file_content.str[file_content.len],
+				file_stats.st_size - file_content.len);
+		file_content.len += read_n;
+	}
+	close(file_fd);
+	if (!read_n)
+		return (file_content);
+	k_sb_free(&file_content);
 	return ((t_ksb){0});
 }
