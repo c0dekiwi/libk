@@ -19,7 +19,7 @@
 
 .DEFAULT_GOAL=all
 
-CC=gcc
+CC=gcc -std=c2x
 CFLAGS=-Wall -Wextra -Werror
 AR=ar
 AFLAGS=rcs
