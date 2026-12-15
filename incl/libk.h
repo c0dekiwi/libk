@@ -106,6 +106,10 @@ char	*k_strstr(char *str, char *to_find);
 
 long	k_atol(char *str);
 int		k_atoi(char *str);
+char	*k_ltos(long n, char *buffer, size_t size);
+char	*k_itos(int n, char *buffer, size_t size);
+char	*k_ltoa(long n);
+char	*k_itoa(int n);
 
 size_t	k_count_words(char *str, bool (*is_word)(int));
 void	k_split_free(char ***split);
