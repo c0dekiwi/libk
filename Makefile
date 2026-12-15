@@ -92,6 +92,7 @@ SRCF= \
 		k_sb_free.c \
 		k_sb_resize.c \
 		k_read_entire_file.c \
+		k_sbcat.c \
 	) \
 	\
 	$(addprefix printf/, \

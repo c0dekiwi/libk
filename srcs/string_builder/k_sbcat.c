@@ -1,3 +1,4 @@
+#include "libk.h"
 #include "libk_sb.h"
 
 t_ksb	*k_sbcat(t_ksb *sb, char *str)
