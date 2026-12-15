@@ -6,10 +6,6 @@ static void	i_ltos(long n, char *s, size_t size)
 {
 	if (!size)
 		return ;
-	if (size == 1) {
-		*s = 0;
-		return ;
-	}
 	if (n / 10)
 		i_ltos(n / 10, s - 1, size - 1);
 	if (n < 0)
