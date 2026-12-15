@@ -37,4 +37,6 @@ t_ksb	*k_sb_resize(t_ksb *sb, size_t new_cap);
 t_ksb	*k_sb_extend(t_ksb *sb, size_t extended_cap);
 t_ksb	k_read_entire_file(char *filepath, int oflag);
 
+t_ksb	*k_sbcat(t_ksb *sb, char *str);
+
 #endif // LIBK_SB_H
