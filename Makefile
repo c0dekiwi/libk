@@ -73,6 +73,7 @@ SRCF= \
 	k_strstr.c \
 	\
 	k_atoi.c \
+	k_itoa.c \
 	\
 	k_count_words.c \
 	k_split.c \
