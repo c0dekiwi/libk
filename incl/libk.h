@@ -53,10 +53,13 @@ int		k_putchar_fd(char c, int fd);
 int		k_putchar(char c);
 int		k_putnchar_fd(char c, size_t n, int fd);
 int		k_putnchar(char c, size_t n);
+
 int		k_putdot_fd(char c, int fd);
 int		k_putdot(char c);
 int		k_putdots_fd(char *str, int fd);
 int		k_putdots(char *str);
+int		k_putndot(char c, size_t size);
+int		k_putndot_fd(char c, size_t n, int fd);
 
 size_t	k_baselen(char *base);
 
