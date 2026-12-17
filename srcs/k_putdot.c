@@ -39,12 +39,12 @@ int	k_putndot_fd(char c, size_t n, int fd)
 	(void)c;
 	i = 0;
 	ret = 0;
-	while (i++ < size)
+	while (i++ < n)
 		ret += write(fd, ".", 1);
 	return (ret);
 }
 
-int	k_putndot(char c, size_t size)
+int	k_putndot(char c, size_t n)
 {
 	size_t	i;
 	int		ret;
@@ -52,7 +52,7 @@ int	k_putndot(char c, size_t size)
 	(void)c;
 	i = 0;
 	ret = 0;
-	while (i++ < size)
+	while (i++ < n)
 		ret += write(1, ".", 1);
 	return (ret);
 }
