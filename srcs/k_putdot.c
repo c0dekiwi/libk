@@ -30,3 +30,23 @@ int	k_putdot(char c)
 	(void)c;
 	return (write(1, ".", 1));
 }
+
+int	k_putdots_fd(char *str, int fd)
+{
+	int	ret;
+
+	ret = 0;
+	while (*(str++))
+		ret += write(fd, ".", 1);
+	return (ret);
+}
+
+int	k_putdots(char *str)
+{
+	int	ret;
+
+	ret = 0;
+	while (*(str++))
+		ret += write(1, ".", 1);
+	return (ret);
+}
