@@ -41,7 +41,6 @@ int	sn_print_char(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
 	return (1);
 }
 
-
 // '-'
 int	print_string(int fd, t_printf_arg *arg, va_list *args)
 {
