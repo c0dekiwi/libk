@@ -20,9 +20,13 @@
 #include "k_printf.h"
 
 int					k_putnchar_fd(char c, size_t n, int fd);
+int					k_nbrlen(long n);
 int					k_unbrlen(unsigned long u);
 int					k_putnbr_fd(long n, int fd);
 int					k_putunbr_fd(unsigned long u, int fd);
+
+char				*k_ltos(long n, char *buffer, size_t size);
+
 long long			get_value_i(t_printf_arg_length length, va_list *args);
 unsigned long long	get_value_u(t_printf_arg_length length, va_list *args);
 
@@ -61,6 +65,16 @@ int	print_uint(int fd, t_printf_arg *arg, va_list *args)
 	return (ret);
 }
 
+int	sn_print_uint(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+{
+	unsigned long long	val;
+
+	clean_flags_uint(arg);
+	val = get_value_u(arg->length, args);
+	k_ltos(val, buffer, size);
+	return (k_unbrlen(val));
+}
+
 // '-' '+' ' ' '0'
 int	print_int(int fd, t_printf_arg *arg, va_list *args)
 {
@@ -69,4 +83,14 @@ int	print_int(int fd, t_printf_arg *arg, va_list *args)
 	clean_flags_uint(arg);
 	val = get_value_i(arg->length, args);
 	return (k_putnbr_fd(val, fd));
+}
+
+int	sn_print_int(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+{
+	long long	val;
+
+	clean_flags_uint(arg);
+	val = get_value_i(arg->length, args);
+	k_ltos(val, buffer, size);
+	return (k_nbrlen(val));
 }

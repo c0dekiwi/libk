@@ -122,6 +122,7 @@ long	k_filelen(char *filepath);
 
 int		k_printf(char *format, ...);
 int		k_fprintf(int fd, char *format, ...);
+int		k_snprintf(char *buffer, size_t size, char *format, ...);
 
 //	<< libk_printf
 

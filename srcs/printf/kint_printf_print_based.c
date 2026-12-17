@@ -70,6 +70,12 @@ int	print_octal(int fd, t_printf_arg *arg, va_list *args)
 	return (print_based(fd, arg, val, K_PRINTF_OCT, "0"));
 }
 
+int	sn_print_octal(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+{
+	(void)buffer; (void)size; (void) arg; (void) args;
+	return (0);
+}
+
 // '-' '+' ' ' '#' '0'
 int	print_hex(int fd, t_printf_arg *arg, va_list *args)
 {
@@ -80,6 +86,12 @@ int	print_hex(int fd, t_printf_arg *arg, va_list *args)
 	if (k_islower(arg->arg[arg->size - 1]))
 		return (print_based(fd, arg, val, K_PRINTF_LHEX, "0x"));
 	return (print_based(fd, arg, val, K_PRINTF_UHEX, "0x"));
+}
+
+int	sn_print_hex(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+{
+	(void)buffer; (void)size; (void) arg; (void) args;
+	return (0);
 }
 
 // '-' '+' ' ' '0'
@@ -95,4 +107,10 @@ int	print_pointer(int fd, t_printf_arg *arg, va_list *args)
 	if (arg->flags & FLAG_SPACE)
 		return (print_based(fd, arg, val, K_PRINTF_LHEX, " 0x"));
 	return (print_based(fd, arg, val, K_PRINTF_LHEX, "0x"));
+}
+
+int	sn_print_pointer(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+{
+	(void)buffer; (void)size; (void) arg; (void) args;
+	return (0);
 }

@@ -19,8 +19,11 @@
 
 #include "k_printf.h"
 
-int	k_putchar_fd(char c, int fd);
-int	k_putstr_fd(char *str, int fd);
+int		k_putchar_fd(char c, int fd);
+int		k_putstr_fd(char *str, int fd);
+
+size_t	k_strlen(char *str);
+size_t	k_strlcpy(char *dest, char *src, size_t dest_size);
 
 // '-'
 int	print_char(int fd, t_printf_arg *arg, va_list *args)
@@ -28,6 +31,16 @@ int	print_char(int fd, t_printf_arg *arg, va_list *args)
 	(void)arg;
 	return (k_putchar_fd((char)va_arg(*args, int), fd));
 }
+
+int	sn_print_char(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+{
+	(void)arg;
+	if (size < 2)
+		return (0);
+	*buffer = (char)va_arg(*args, int);
+	return (1);
+}
+
 
 // '-'
 int	print_string(int fd, t_printf_arg *arg, va_list *args)
@@ -39,4 +52,20 @@ int	print_string(int fd, t_printf_arg *arg, va_list *args)
 	if (!str)
 		str = "(null)";
 	return (k_putstr_fd(str, fd));
+}
+
+int	sn_print_string(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+{
+	char	*str;
+	size_t	len;
+
+	(void)arg;
+	str = (char *)va_arg(*args, char *);
+	if (!str)
+		str = "(null)";
+	k_strlcpy(buffer, str, size);
+	len = k_strlen(str);
+	if (len > size - 1)
+		return (size - 1);
+	return (len);
 }

@@ -17,10 +17,12 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libk.h"
 #include "k_printf.h"
 
-int			parse_arg(char **format, t_printf_arg *arg);
-int			print_arg(int fd, t_printf_arg *arg, va_list *args);
+int	parse_arg(char **format, t_printf_arg *arg);
+int	sn_print_arg(char *buffer, size_t size, t_printf_arg *arg, va_list *args);
+int	print_arg(int fd, t_printf_arg *arg, va_list *args);
 
 //	printf(
 //		"ARG: %s\n"
@@ -33,60 +35,90 @@ int			print_arg(int fd, t_printf_arg *arg, va_list *args);
 //		arg->arg, arg->size, arg->flags, arg->width,
 //		arg->precision, arg->length, arg->format
 //	);
-int	k_printf(char *format, ...)
+static int	internal_k_fprintf(int fd, char *format, va_list *args)
 {
-	va_list			args;
 	size_t			i;
 	int				ret;
 	t_printf_arg	arg;
 
-	va_start(args, format);
 	ret = 0;
 	while (*format)
 	{
 		i = 0;
 		while (format[i] && format[i] != K_PRINTF_ESC_CHAR)
-			i++;
-		ret += write(1, format, i);
-		format += i + !!format[i];
-		if (*format)
-		{
-			parse_arg(&format, &arg);
-			if (arg.format == E_FORMAT_LOG)
-				*((int *)va_arg(args, int *)) = ret;
-			else
-				ret += print_arg(1, &arg, &args);
-		}
-	}
-	va_end(args);
-	return (ret);
-}
-
-int	k_fprintf(int fd, char *format, ...)
-{
-	va_list			args;
-	size_t			i;
-	int				ret;
-	t_printf_arg	arg;
-
-	va_start(args, format);
-	ret = 0;
-	while (*format)
-	{
-		i = 0;
-		while (format[i] && format[i] != K_PRINTF_ESC_CHAR)
-			i++;
+			++i;
 		ret += write(fd, format, i);
 		format += i + !!format[i];
 		if (*format)
 		{
 			parse_arg(&format, &arg);
 			if (arg.format == E_FORMAT_LOG)
-				*((int *)va_arg(args, int *)) = ret;
+				*((int *)va_arg(*args, int *)) = ret;
 			else
-				ret += print_arg(fd, &arg, &args);
+				ret += print_arg(fd, &arg, args);
 		}
 	}
+	return (ret);
+}
+
+int	k_printf(char *format, ...)
+{
+	va_list	args;
+	int		ret;
+
+	va_start(args, format);
+	ret = internal_k_fprintf(1, format, &args);
+	va_end(args);
+	return (ret);
+}
+
+int	k_fprintf(int fd, char *format, ...)
+{
+	va_list	args;
+	int		ret;
+
+	va_start(args, format);
+	ret = internal_k_fprintf(fd, format, &args);
+	va_end(args);
+	return (ret);
+}
+
+int	k_snprintf(char *buffer, size_t size, char *format, ...)
+{
+	va_list			args;
+	int				ret;
+	t_printf_arg	arg;
+
+	va_start(args, format);
+	ret = 0;
+	while (*format)
+	{
+		size_t	i = 0;
+		while (format[i] && format[i] != K_PRINTF_ESC_CHAR)
+			++i;
+		k_printf("%zu %d %zu\n", size, ret, i);
+		if (ret + i > size - 1)
+		{
+			k_printf("%zu %d\n", size, ret);
+			k_strncpy(&buffer[ret], format, size - ret - 1);
+			ret += size - ret - 1;
+			buffer[ret] = 0;
+			return (ret);
+		}
+		k_strncpy(&buffer[ret], format, i);
+		ret += i;
+		format += i + !!format[i];
+		if (*format)
+		{
+			parse_arg(&format, &arg);
+			if (arg.format == E_FORMAT_LOG)
+				*((int *)va_arg(args, int *)) = ret;
+			else
+				ret += sn_print_arg(&buffer[ret], size - ret, &arg, &args);
+				//ret += print_arg(fd, &arg, &args);
+		}
+	}
+	buffer[ret] = 0;
 	va_end(args);
 	return (ret);
 }
