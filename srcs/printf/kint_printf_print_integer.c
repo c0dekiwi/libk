@@ -69,11 +69,14 @@ int	print_uint(int fd, t_printf_arg *arg, va_list *args)
 int	sn_print_uint(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
 {
 	unsigned long long	val;
+	int					ret;
 
 	clean_flags_uint(arg);
 	val = get_value_u(arg->length, args);
 	k_ultos(val, buffer, size);
-	return (k_unbrlen(val));
+	ret = k_unbrlen(val);
+	if ((size_t)ret > size - 1) ret = size - 1;
+	return (ret);
 }
 
 // '-' '+' ' ' '0'
@@ -89,9 +92,12 @@ int	print_int(int fd, t_printf_arg *arg, va_list *args)
 int	sn_print_int(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
 {
 	long long	val;
+	int			ret;
 
 	clean_flags_uint(arg);
 	val = get_value_i(arg->length, args);
 	k_ltos(val, buffer, size);
-	return (k_nbrlen(val));
+	ret = k_nbrlen(val);
+	if ((size_t)ret > size - 1) ret = size - 1;
+	return (ret);
 }

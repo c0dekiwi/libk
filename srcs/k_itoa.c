@@ -3,31 +3,36 @@
 int			k_nbrlen(long n);
 int			k_unbrlen(unsigned long n);
 
-static void	kint_ltos(long n, char *s, size_t size)
+static void	kint_ltos(long n, char *s, size_t i, size_t size)
 {
 	if (!size)
 		return ;
-	if (n / 10)
-		kint_ltos(n / 10, s - 1, size - 1);
-	if (n < 0)
-		*s = '0' - n % 10;
-	else
-		*s = '0' + n % 10;
+	if (n / 10 && (n < 0) < i)
+		kint_ltos(n / 10, s, i - 1, size);
+	if (i < size - 1)
+	{
+		if (n < 0)
+			s[i] = '0' - n % 10;
+		else
+			s[i] = '0' + n % 10;
+	}
 	return ;
 }
 
 char		*k_ltos(long n, char *buffer, size_t size)
 {
-	size_t	end;
+	size_t	nlen;
 
 	if (!buffer || !size)
 		return (NULL);
 	*buffer = '-';
-	end = k_nbrlen(n);
-	if (end > size - 1)
-		end = size - 1;
-	kint_ltos(n, buffer + end - 1, end);
-	buffer[end] = 0;
+	nlen = k_nbrlen(n);
+	if (nlen)
+		kint_ltos(n, buffer, nlen - 1, size);
+	if (nlen < size)
+		buffer[nlen] = 0;
+	else
+		buffer[size - 1] = 0;
 	return (buffer);
 }
 
@@ -54,27 +59,30 @@ char		*k_itoa(int n)
 	return (k_ltoa((long)n));
 }
 
-static void	kint_ultos(unsigned long u, char *s, size_t size)
+static void	kint_ultos(unsigned long u, char *s, size_t i, size_t size)
 {
 	if (!size)
 		return ;
-	if (u / 10)
-		kint_ultos(u / 10, s - 1, size - 1);
-	*s = '0' + u % 10;
+	if (u / 10 && i)
+		kint_ultos(u / 10, s, i - 1, size);
+	if (i < size - 1)
+		s[i] = '0' + u % 10;
 	return ;
 }
 
 char		*k_ultos(unsigned long u, char *buffer, size_t size)
 {
-	size_t	end;
+	size_t	nlen;
 
 	if (!buffer || !size)
 		return (NULL);
-	end = k_unbrlen(u);
-	if (end > size - 1)
-		end = size - 1;
-	kint_ultos(u, buffer + end - 1, end);
-	buffer[end] = 0;
+	nlen = k_unbrlen(u);
+	if (nlen)
+		kint_ultos(u, buffer, nlen - 1, size);
+	if (nlen < size)
+		buffer[nlen] = 0;
+	else
+		buffer[size - 1] = 0;
 	return (buffer);
 }
 

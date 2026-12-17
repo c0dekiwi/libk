@@ -83,8 +83,12 @@ int		k_puthex(unsigned long h);
 
 int		k_putstr_fd(char *str, int fd);
 int		k_putstr(char *str);
+int		k_putstr_s(char *str, char *buffer, size_t size);
+
 int		k_putnstr_fd(char *str, size_t n, int fd);
 int		k_putnstr(char *str, size_t n);
+int		k_putnstr_s(char *str, size_t n, char *buffer, size_t size);
+
 int		k_putpstr_fd(char *str, int (*non_print)(char), int fd);
 int		k_putpstr(char *str, int (*non_print)(char));
 
