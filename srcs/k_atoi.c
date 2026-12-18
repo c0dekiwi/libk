@@ -18,9 +18,53 @@
 /* ************************************************************************** */
 
 #include <errno.h>
+#include <stddef.h>
 
 bool	k_isspace(int c);
 bool	k_isdigit(int c);
+
+size_t	k_baselen(char *base);
+char	*k_strchr(char *str, char c);
+
+long	k_atol_base(char *str, char *base)
+{
+	long	n;
+	long	s;
+	long	tmp;
+	size_t	blen;
+	char	*bind;
+
+	blen = k_baselen(base);
+	if (!blen)
+	{
+		errno = EINVAL;
+		return (-1);
+	}
+	while (k_isspace(*str))
+		++str;
+	s = 1;
+	while (*str == '-' || *str == '+')
+		if (*(str++) == '-')
+			s = -s;
+	n = 0;
+	for (bind = k_strchr(base, *str); *str && bind; bind = k_strchr(base, *(++str)))
+	{
+		tmp = n * blen + (long)(bind - base);
+		if ((s > 0 && tmp < n)
+			|| (s < 0 && tmp & ~(1l << (sizeof(1l) - 1)) && tmp < n))
+		{
+			errno = EOVERFLOW;
+			return (-1);
+		}
+		n = tmp;
+	}
+	return (n * s);
+}
+
+int	k_atoi_base(char *str, char *base)
+{
+	return ((int)k_atol_base(str, base));
+}
 
 long	k_atol(char *str)
 {

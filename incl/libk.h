@@ -116,6 +116,9 @@ char	*k_strstr(char *str, char *to_find);
 long	k_atol(char *str);
 int		k_atoi(char *str);
 
+long	k_atol_base(char *str, char *base);
+int		k_atoi_base(char *str, char *base);
+
 char	*k_ltos(long n, char *buffer, size_t size);
 char	*k_itos(int n, char *buffer, size_t size);
 char	*k_ltoa(long n);
