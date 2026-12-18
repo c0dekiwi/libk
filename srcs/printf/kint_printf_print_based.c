@@ -22,13 +22,21 @@
 #include "k_printf.h"
 
 bool				k_islower(int c);
+
 int					k_putstr_fd(char *str, int fd);
+int					k_putstr_s(char *buffer, size_t size, char *str);
 int					k_putunbr_base_fd(unsigned long u, char *base, int fd);
 int					k_putnchar_fd(char c, size_t n, int fd);
+
 int					k_unbrlen_base(unsigned long u, char *base);
 unsigned long long	get_value_u(t_printf_arg_length length, va_list *args);
 void				clean_flags_uint(t_printf_arg *arg);
 size_t				k_strlen(char *str);
+
+char				*k_ultos_base(char *buffer, size_t size, unsigned long u,
+						char *base);
+
+size_t				sn_advance_buffer(char **buffer, size_t *size, size_t n);
 
 int	print_based(int fd, t_printf_arg *arg,
 		unsigned long long val, char *base, char *hash)
@@ -60,6 +68,20 @@ int	print_based(int fd, t_printf_arg *arg,
 	return (ret);
 }
 
+int	sn_print_based(char **buffer, size_t *size, t_printf_arg *arg,
+		unsigned long long val, char *base, char *hash)
+{
+	int	ret;
+
+	ret = 0;
+	if (arg->flags & FLAG_HASH)
+		ret += k_putstr_s(*buffer, *size, hash);
+	k_ultos_base(*buffer, *size, val, base);
+	ret += k_unbrlen_base(val, base);
+	sn_advance_buffer(buffer, size, ret);
+	return (ret);
+}
+
 // '-' '+' ' ' '#' '0'
 int	print_octal(int fd, t_printf_arg *arg, va_list *args)
 {
@@ -76,12 +98,9 @@ int	sn_print_octal(char **buffer, size_t *size, t_printf_arg *arg, va_list *args
 {
 	unsigned long long	val;
 
-	(void)buffer; (void)size; (void) arg; (void) args;
 	clean_flags_uint(arg);
 	val = get_value_u(arg->length, args);
-
-	printf("STUB: %%o\n");
-	return (k_unbrlen_base(val, K_PRINTF_OCT));
+	return (sn_print_based(buffer, size, arg, val, K_PRINTF_OCT, "0"));
 }
 
 // '-' '+' ' ' '#' '0'

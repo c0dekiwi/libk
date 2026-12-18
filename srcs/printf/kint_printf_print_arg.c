@@ -42,13 +42,13 @@ int		sn_print_pointer(char **buffer, size_t *size, t_printf_arg *arg, va_list *a
 
 size_t	sn_advance_buffer(char **buffer, size_t *size, size_t n);
 
-int		k_putnstr_s(char *str, size_t n, char *buffer, size_t size);
+int		k_putnstr_s(char *buffer, size_t size, char *str, size_t n);
 
 int	sn_print_none(char **buffer, size_t *size, t_printf_arg *arg)
 {
 	if (!size)
 		return (arg->size);
-	k_putnstr_s(arg->arg, arg->size, *buffer, *size);
+	k_putnstr_s(*buffer, *size, arg->arg, arg->size);
 	sn_advance_buffer(buffer, size, arg->size);
 	return (arg->size);
 }

@@ -25,8 +25,8 @@ int					k_unbrlen(unsigned long u);
 int					k_putnbr_fd(long n, int fd);
 int					k_putunbr_fd(unsigned long u, int fd);
 
-char				*k_ltos(long n, char *buffer, size_t size);
-char				*k_ultos(unsigned long u, char *buffer, size_t size);
+char				*k_ltos (char *buffer, size_t size, long n);
+char				*k_ultos(char *buffer, size_t size, unsigned long u);
 
 long long			get_value_i(t_printf_arg_length length, va_list *args);
 unsigned long long	get_value_u(t_printf_arg_length length, va_list *args);
@@ -75,7 +75,7 @@ int	sn_print_uint(char **buffer, size_t *size, t_printf_arg *arg, va_list *args)
 
 	clean_flags_uint(arg);
 	val = get_value_u(arg->length, args);
-	k_ultos(val, *buffer, *size);
+	k_ultos(*buffer, *size, val);
 	ret = k_unbrlen(val);
 	sn_advance_buffer(buffer, size, ret);
 	return (ret);
@@ -98,7 +98,7 @@ int	sn_print_int(char **buffer, size_t *size, t_printf_arg *arg, va_list *args)
 
 	clean_flags_uint(arg);
 	val = get_value_i(arg->length, args);
-	k_ltos(val, *buffer, *size);
+	k_ltos(*buffer, *size, val);
 	ret = k_nbrlen(val);
 	sn_advance_buffer(buffer, size, ret);
 	return (ret);

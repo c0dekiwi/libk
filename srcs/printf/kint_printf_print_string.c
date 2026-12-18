@@ -22,7 +22,7 @@
 int		k_putchar_fd(char c, int fd);
 int		k_putstr_fd(char *str, int fd);
 int		k_putnstr_fd(char *str, size_t n, int fd);
-int		k_putnstr_s(char *str, size_t n, char *buffer, size_t size);
+int		k_putnstr_s(char *buffer, size_t size, char *str, size_t n);
 
 size_t	k_strlen(char *str);
 size_t	k_strlcpy(char *dest, char *src, size_t dest_size);
@@ -77,7 +77,7 @@ int	sn_print_string(char **buffer, size_t *size, t_printf_arg *arg, va_list *arg
 	len = k_strlen(str);
 	if (arg->flags & FLAG_IS_PRECISION && arg->precision < (int)len)
 		len = arg->precision;
-	int ret = k_putnstr_s(str, len, *buffer, *size);
+	int ret = k_putnstr_s(*buffer, *size, str, len);
 	sn_advance_buffer(buffer, size, ret);
 	return (ret);
 }
