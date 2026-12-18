@@ -128,8 +128,6 @@ int	k_snprintf(char *buffer, size_t size, char *format, ...)
 		}
 	}
 //	printf("%d\n", ret);
-	if (size)
-		*buffer = 0;
 	va_end(args);
 	return (ret);
 }
