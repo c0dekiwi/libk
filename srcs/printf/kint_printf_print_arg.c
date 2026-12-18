@@ -19,7 +19,7 @@
 
 #include "k_printf.h"
 
-int		k_putchar_fd(char c, int fd);
+int		k_putchar_fd(int fd, char c);
 char	*k_strncpy(char *dest, char *src, size_t n);
 size_t	k_strnlen(char *str, size_t maxlen);
 void	get_width_and_precision(t_printf_arg *arg, va_list *args);

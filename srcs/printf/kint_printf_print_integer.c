@@ -19,11 +19,11 @@
 
 #include "k_printf.h"
 
-int					k_putnchar_fd(char c, size_t n, int fd);
+int					k_putnchar_fd(int fd, char c, size_t n);
 int					k_nbrlen(long n);
 int					k_unbrlen(unsigned long u);
-int					k_putnbr_fd(long n, int fd);
-int					k_putunbr_fd(unsigned long u, int fd);
+int					k_putnbr_fd(int fd, long n);
+int					k_putunbr_fd(int fd, unsigned long u);
 
 char				*k_ltos (char *buffer, size_t size, long n);
 char				*k_ultos(char *buffer, size_t size, unsigned long u);

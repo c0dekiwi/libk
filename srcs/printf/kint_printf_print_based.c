@@ -23,10 +23,10 @@
 
 bool				k_islower(int c);
 
-int					k_putstr_fd(char *str, int fd);
+int					k_putstr_fd(int fd, char *str);
 int					k_putstr_s(char *buffer, size_t size, char *str);
-int					k_putunbr_base_fd(unsigned long u, char *base, int fd);
-int					k_putnchar_fd(char c, size_t n, int fd);
+int					k_putunbr_base_fd(int fd, unsigned long u, char *base);
+int					k_putnchar_fd(int fd, char c, size_t n);
 
 int					k_unbrlen_base(unsigned long u, char *base);
 unsigned long long	get_value_u(t_printf_arg_length length, va_list *args);
@@ -53,18 +53,18 @@ int	print_based(int fd, t_printf_arg *arg,
 	pre += !!(arg->flags & FLAG_HASH) * k_strlen(hash);
 	if (!(arg->flags & FLAG_LEFT_JUSTIFY) && !(arg->flags & FLAG_ZERO)
 		&& arg->flags & FLAG_IS_WIDTH && arg->width > pre)
-		ret += k_putnchar_fd(' ', arg->width - pre, fd);
+		ret += k_putnchar_fd(fd, ' ', arg->width - pre);
 	if (arg->flags & FLAG_HASH)
-		ret += k_putstr_fd(hash, fd);
+		ret += k_putstr_fd(fd, hash);
 	if (arg->flags & FLAG_ZERO && arg->flags & FLAG_IS_WIDTH
 		&& arg->width > pre)
-		ret += k_putnchar_fd('0', arg->width - pre, fd);
+		ret += k_putnchar_fd(fd, '0', arg->width - pre);
 	if (arg->flags & FLAG_IS_PRECISION && arg->precision > len)
-		ret += k_putnchar_fd('0', arg->precision - len, fd);
-	ret += k_putunbr_base_fd(val, base, fd);
+		ret += k_putnchar_fd(fd, '0', arg->precision - len);
+	ret += k_putunbr_base_fd(fd, val, base);
 	if (arg->flags & FLAG_LEFT_JUSTIFY && arg->flags & FLAG_IS_WIDTH
 		&& arg->width > pre)
-		ret += k_putnchar_fd(' ', arg->width - pre, fd);
+		ret += k_putnchar_fd(fd, ' ', arg->width - pre);
 	return (ret);
 }
 

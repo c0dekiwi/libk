@@ -22,13 +22,13 @@
 
 size_t	k_baselen(char *base);
 
-static int	impl_k_putnbr_base_fd(long n, char *base, size_t baselen, int fd)
+static int	impl_k_putnbr_base_fd(int fd, long n, char *base, size_t baselen)
 {
 	int	r;
 
 	r = 0;
 	if (n / baselen)
-		r += impl_k_putnbr_base_fd(n / baselen, base, baselen, fd);
+		r += impl_k_putnbr_base_fd(fd, n / baselen, base, baselen);
 	else if (n < 0)
 		r += write(fd, &base[n % baselen], 1);
 	if (n < 0)
@@ -38,19 +38,19 @@ static int	impl_k_putnbr_base_fd(long n, char *base, size_t baselen, int fd)
 	return (r);
 }
 
-static int	impl_k_putunbr_base_fd(unsigned long u, char *base, size_t baselen,
-			int fd)
+static int	impl_k_putunbr_base_fd(int fd, unsigned long u, char *base,
+			size_t baselen)
 {
 	int	r;
 
 	r = 0;
 	if (u / baselen)
-		r += impl_k_putunbr_base_fd(u / baselen, base, baselen, fd);
+		r += impl_k_putunbr_base_fd(fd, u / baselen, base, baselen);
 	r += write(fd, &base[u % baselen], 1);
 	return (r);
 }
 
-int	k_putnbr_base_fd(long n, char *base, int fd)
+int	k_putnbr_base_fd(int fd, long n, char *base)
 {
 	size_t	baselen;
 
@@ -60,10 +60,10 @@ int	k_putnbr_base_fd(long n, char *base, int fd)
 		errno = EINVAL;
 		return (-1);
 	}
-	return (impl_k_putnbr_base_fd(n, base, baselen, fd));
+	return (impl_k_putnbr_base_fd(fd, n, base, baselen));
 }
 
-int	k_putunbr_base_fd(unsigned long n, char *base, int fd)
+int	k_putunbr_base_fd(int fd, unsigned long n, char *base)
 {
 	size_t	baselen;
 
@@ -73,5 +73,5 @@ int	k_putunbr_base_fd(unsigned long n, char *base, int fd)
 		errno = EINVAL;
 		return (-1);
 	}
-	return (impl_k_putunbr_base_fd(n, base, baselen, fd));
+	return (impl_k_putunbr_base_fd(fd, n, base, baselen));
 }

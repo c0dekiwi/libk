@@ -19,7 +19,7 @@
 
 #include <unistd.h>
 
-int	k_putdot_fd(char c, int fd)
+int	k_putdot_fd(int fd, char c)
 {
 	(void)c;
 	return (write(fd, ".", 1));
@@ -31,7 +31,7 @@ int	k_putdot(char c)
 	return (write(1, ".", 1));
 }
 
-int	k_putndot_fd(char c, size_t n, int fd)
+int	k_putndot_fd(int fd, char c, size_t n)
 {
 	size_t	i;
 	int		ret;
@@ -57,7 +57,7 @@ int	k_putndot(char c, size_t n)
 	return (ret);
 }
 
-int	k_putdots_fd(char *str, int fd)
+int	k_putdots_fd(int fd, char *str)
 {
 	int	ret;
 

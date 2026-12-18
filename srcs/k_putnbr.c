@@ -19,7 +19,7 @@
 
 #include <unistd.h>
 
-int	k_putnbr_fd(long n, int fd)
+int	k_putnbr_fd(int fd, long n)
 {
 	int	r;
 
@@ -35,7 +35,7 @@ int	k_putnbr_fd(long n, int fd)
 	return (r);
 }
 
-int	k_putunbr_fd(unsigned long n, int fd)
+int	k_putunbr_fd(int fd, unsigned long n)
 {
 	int	r;
 

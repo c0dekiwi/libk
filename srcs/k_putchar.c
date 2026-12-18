@@ -19,7 +19,7 @@
 
 #include <unistd.h>
 
-int	k_putchar_fd(char c, int fd)
+int	k_putchar_fd(int fd, char c)
 {
 	return (write(fd, &c, 1));
 }
@@ -29,7 +29,7 @@ int	k_putchar(char c)
 	return (write(1, &c, 1));
 }
 
-int	k_putnchar_fd(char c, size_t n, int fd)
+int	k_putnchar_fd(int fd, char c, size_t n)
 {
 	int	r;
 

@@ -19,9 +19,9 @@
 
 #include "k_printf.h"
 
-int		k_putchar_fd(char c, int fd);
-int		k_putstr_fd(char *str, int fd);
-int		k_putnstr_fd(char *str, size_t n, int fd);
+int		k_putchar_fd(int fd, char c);
+int		k_putstr_fd(int fd, char *str);
+int		k_putnstr_fd(int fd, char *str, size_t n);
 int		k_putnstr_s(char *buffer, size_t size, char *str, size_t n);
 
 size_t	k_strlen(char *str);
@@ -33,7 +33,7 @@ size_t	sn_advance_buffer(char **buffer, size_t *size, size_t n);
 int	print_char(int fd, t_printf_arg *arg, va_list *args)
 {
 	(void)arg;
-	return (k_putchar_fd((char)va_arg(*args, int), fd));
+	return (k_putchar_fd(fd, (char)va_arg(*args, int)));
 }
 
 int	sn_print_char(char **buffer, size_t *size, t_printf_arg *arg, va_list *args)
@@ -61,8 +61,8 @@ int	print_string(int fd, t_printf_arg *arg, va_list *args)
 	if (!str)
 		str = "(null)";
 	if (arg->flags & FLAG_IS_PRECISION)
-		return (k_putnstr_fd(str, arg->precision, fd));
-	return (k_putstr_fd(str, fd));
+		return (k_putnstr_fd(fd, str, arg->precision));
+	return (k_putstr_fd(fd, str));
 }
 
 int	sn_print_string(char **buffer, size_t *size, t_printf_arg *arg, va_list *args)

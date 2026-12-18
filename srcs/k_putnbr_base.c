@@ -17,15 +17,15 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-int	k_putnbr_base_fd(long n, char *base, int fd);
-int	k_putunbr_base_fd(unsigned long n, char *base, int fd);
+int	k_putnbr_base_fd(int fd, long n, char *base);
+int	k_putunbr_base_fd(int fd, unsigned long n, char *base);
 
 int	k_putnbr_base(long n, char *base)
 {
-	return (k_putnbr_base_fd(n, base, 1));
+	return (k_putnbr_base_fd(1, n, base));
 }
 
 int	k_putunbr_base(unsigned long n, char *base)
 {
-	return (k_putunbr_base_fd(n, base, 1));
+	return (k_putunbr_base_fd(1, n, base));
 }

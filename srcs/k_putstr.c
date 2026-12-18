@@ -25,7 +25,7 @@ size_t	k_strnlen(char *str, size_t n);
 char	*k_strncpy(char *dest, char *src, size_t n);
 size_t	k_strlcpy(char *dest, char *src, size_t dest_size);
 
-int	k_putstr_fd(char *str, int fd)
+int	k_putstr_fd(int fd, char *str)
 {
 	return (write(fd, str, k_strlen(str)));
 }
@@ -40,7 +40,7 @@ int	k_putstr_s(char *buffer, size_t size, char *str)
 	return (k_strlcpy(buffer, str, size));
 }
 
-int	k_putnstr_fd(char *str, size_t n, int fd)
+int	k_putnstr_fd(int fd, char *str, size_t n)
 {
 	return (write(fd, str, k_strnlen(str, n)));
 }

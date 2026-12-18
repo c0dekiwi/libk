@@ -19,7 +19,7 @@
 
 #include <unistd.h>
 
-int	k_puthex_fd(unsigned long h, int fd)
+int	k_puthex_fd(int fd, unsigned long h)
 {
 	int	r;
 

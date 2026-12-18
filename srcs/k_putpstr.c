@@ -22,7 +22,7 @@
 bool	k_isprint(int c);
 
 //	Intended use: k_putpstr(str, &k_putdot_fd);
-int	k_putpstr_fd(char *str, int (*non_print)(char, int), int fd)
+int	k_putpstr_fd(int fd, char *str, int (*non_print)(char, int))
 {
 	size_t	len;
 	int		r;

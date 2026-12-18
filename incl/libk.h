@@ -49,47 +49,47 @@ void	*k_memdup(void *src, size_t size);
 void	*k_calloc(size_t n, size_t size);
 void	*k_realloc(void *old, size_t size);
 
-int		k_putchar_fd(char c, int fd);
+int		k_putchar_fd(int fd, char c);
 int		k_putchar(char c);
-int		k_putnchar_fd(char c, size_t n, int fd);
+int		k_putnchar_fd(int fd, char c, size_t n);
 int		k_putnchar(char c, size_t n);
 
-int		k_putdot_fd(char c, int fd);
+int		k_putdot_fd(int fd, char c);
 int		k_putdot(char c);
-int		k_putdots_fd(char *str, int fd);
+int		k_putdots_fd(int fd, char *str);
 int		k_putdots(char *str);
 int		k_putndot(char c, size_t size);
-int		k_putndot_fd(char c, size_t n, int fd);
+int		k_putndot_fd(int fd, char c, size_t n);
 
 size_t	k_baselen(char *base);
 
 int		k_nbrlen(long n);
 int		k_nbrlen_base(long n, char *base);
 int		k_putnbr(long n);
-int		k_putnbr_fd(long n, int fd);
+int		k_putnbr_fd(int fd, long n);
 int		k_putnbr_base(long n, char *base);
-int		k_putnbr_base_fd(unsigned long n, char *base, int fd);
+int		k_putnbr_base_fd(int fd, unsigned long n, char *base);
 
 int		k_unbrlen(unsigned long n);
 int		k_unbrlen_base(unsigned long u, char *base);
 int		k_putunbr(unsigned long n);
-int		k_putunbr_fd(unsigned long n, int fd);
+int		k_putunbr_fd(int fd, unsigned long n);
 int		k_putunbr_base(unsigned long n, char *base);
-int		k_putunbr_base_fd(unsigned long n, char *base, int fd);
+int		k_putunbr_base_fd(int fd, unsigned long n, char *base);
 
 int		k_hexlen(unsigned long h);
-int		k_puthex_fd(unsigned long h, int fd);
+int		k_puthex_fd(int fd, unsigned long h);
 int		k_puthex(unsigned long h);
 
-int		k_putstr_fd(char *str, int fd);
+int		k_putstr_fd(int fd, char *str);
 int		k_putstr(char *str);
 int		k_putstr_s(char *buffer, size_t size, char *str);
 
-int		k_putnstr_fd(char *str, size_t n, int fd);
+int		k_putnstr_fd(int fd, char *str, size_t n);
 int		k_putnstr(char *str, size_t n);
 int		k_putnstr_s(char *buffer, size_t size, char *str, size_t n);
 
-int		k_putpstr_fd(char *str, int (*non_print)(char), int fd);
+int		k_putpstr_fd(int fd, char *str, int (*non_print)(char));
 int		k_putpstr(char *str, int (*non_print)(char));
 
 size_t	k_strlen(char *str);
