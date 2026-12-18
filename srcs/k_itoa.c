@@ -23,7 +23,7 @@ static void	kint_ltos(long n, char *s, size_t i, size_t size)
 	}
 }
 
-char	*k_ltos(long n, char *buffer, size_t size)
+char	*k_ltos(char *buffer, size_t size, long n)
 {
 	size_t	nlen;
 
@@ -40,9 +40,9 @@ char	*k_ltos(long n, char *buffer, size_t size)
 	return (buffer);
 }
 
-char	*k_itos(int n, char *buffer, size_t size)
+char	*k_itos(char *buffer, size_t size, int n)
 {
-	return (k_ltos(n, buffer, size));
+	return (k_ltos(buffer, size, n));
 }
 
 char	*k_ltoa(long n)
@@ -54,7 +54,7 @@ char	*k_ltoa(long n)
 	nstr = malloc((nlen + 1) * sizeof(*nstr));
 	if (!nstr)
 		return (NULL);
-	k_ltos(n, nstr, nlen + 1);
+	k_ltos(nstr, nlen + 1, n);
 	return (nstr);
 }
 
@@ -73,7 +73,7 @@ static void	kint_ultos(unsigned long u, char *s, size_t i, size_t size)
 		s[i] = '0' + u % 10;
 }
 
-char	*k_ultos(unsigned long u, char *buffer, size_t size)
+char	*k_ultos(char *buffer, size_t size, unsigned long u)
 {
 	size_t	nlen;
 
@@ -89,9 +89,9 @@ char	*k_ultos(unsigned long u, char *buffer, size_t size)
 	return (buffer);
 }
 
-char	*k_utos(unsigned long u, char *buffer, size_t size)
+char	*k_utos(char *buffer, size_t size, unsigned long u)
 {
-	return (k_ultos((unsigned long)u, buffer, size));
+	return (k_ultos(buffer, size, (unsigned long)u));
 }
 
 char	*k_ultoa(unsigned long u)
@@ -103,7 +103,7 @@ char	*k_ultoa(unsigned long u)
 	nstr = malloc((nlen + 1) * sizeof(*nstr));
 	if (!nstr)
 		return (NULL);
-	k_ultos(u, nstr, nlen + 1);
+	k_ultos(nstr, nlen + 1, u);
 	return (nstr);
 }
 

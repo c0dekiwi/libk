@@ -118,13 +118,13 @@ int		k_atoi(char *str);
 long	k_atol_base(char *str, char *base);
 int		k_atoi_base(char *str, char *base);
 
-char	*k_ltos(long n, char *buffer, size_t size);
-char	*k_itos(int n, char *buffer, size_t size);
+char	*k_ltos(char *buffer, size_t size, long n);
+char	*k_itos(char *buffer, size_t size, int n);
 char	*k_ltos_base(char *buffer, size_t size, long n, char *base);
 char	*k_itos_base(char *buffer, size_t size, int n, char *base);
 
-char	*k_ultos(unsigned long u, char *buffer, size_t size);
-char	*k_utos(unsigned long u, char *buffer, size_t size);
+char	*k_ultos(char *buffer, size_t size, unsigned long u);
+char	*k_utos(char *buffer, size_t size, unsigned long u);
 char	*k_ultos_base(char *buffer, size_t size, unsigned long u, char *base);
 char	*k_utos_base(char *buffer, size_t size, unsigned int u, char *base);
 
