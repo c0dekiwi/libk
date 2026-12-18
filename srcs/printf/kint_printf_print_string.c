@@ -21,6 +21,7 @@
 
 int		k_putchar_fd(char c, int fd);
 int		k_putstr_fd(char *str, int fd);
+int		k_putnstr_fd(char *str, size_t n, int fd);
 int		k_putnstr_s(char *str, size_t n, char *buffer, size_t size);
 
 size_t	k_strlen(char *str);
@@ -51,6 +52,8 @@ int	print_string(int fd, t_printf_arg *arg, va_list *args)
 	str = (char *)va_arg(*args, char *);
 	if (!str)
 		str = "(null)";
+	if (arg->flags & FLAG_IS_PRECISION)
+		return (k_putnstr_fd(str, arg->precision, fd));
 	return (k_putstr_fd(str, fd));
 }
 
