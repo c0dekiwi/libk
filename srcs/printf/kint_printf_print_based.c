@@ -119,12 +119,11 @@ int	sn_print_hex(char **buffer, size_t *size, t_printf_arg *arg, va_list *args)
 {
 	unsigned long long	val;
 
-	(void)buffer; (void)size; (void) arg; (void) args;
 	clean_flags_uint(arg);
 	val = get_value_u(arg->length, args);
-
-	printf("STUB: %%x\n");
-	return (k_unbrlen_base(val, K_PRINTF_LHEX));
+	if (k_islower(arg->arg[arg->size - 1]))
+		return (sn_print_based(buffer, size, arg, val, K_PRINTF_LHEX, "0x"));
+	return (sn_print_based(buffer, size, arg, val, K_PRINTF_UHEX, "0x"));
 }
 
 // '-' '+' ' ' '0'
@@ -146,10 +145,7 @@ int	sn_print_pointer(char **buffer, size_t *size, t_printf_arg *arg, va_list *ar
 {
 	unsigned long long	val;
 
-	(void)buffer; (void)size; (void) arg; (void) args;
 	clean_flags_uint(arg);
 	val = get_value_u(E_LEN_LONGERF, args);
-
-	printf("STUB: %%p\n");
-	return (k_unbrlen_base(val, K_PRINTF_LHEX));
+	return (sn_print_based(buffer, size, arg, val, K_PRINTF_LHEX, "0x"));
 }
