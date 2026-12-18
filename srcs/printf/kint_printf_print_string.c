@@ -27,6 +27,8 @@ int		k_putnstr_s(char *str, size_t n, char *buffer, size_t size);
 size_t	k_strlen(char *str);
 size_t	k_strlcpy(char *dest, char *src, size_t dest_size);
 
+size_t	sn_advance_buffer(char **buffer, size_t *size, size_t n);
+
 // '-'
 int	print_char(int fd, t_printf_arg *arg, va_list *args)
 {
@@ -34,12 +36,18 @@ int	print_char(int fd, t_printf_arg *arg, va_list *args)
 	return (k_putchar_fd((char)va_arg(*args, int), fd));
 }
 
-int	sn_print_char(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+int	sn_print_char(char **buffer, size_t *size, t_printf_arg *arg, va_list *args)
 {
+	char	c;
+
 	(void)arg;
-	if (size < 2)
-		return (0);
-	*buffer = (char)va_arg(*args, int);
+	c = (char)va_arg(*args, int);
+	if (*size > 1)
+	{
+		**buffer = c;
+		sn_advance_buffer(buffer, size, 1);
+		**buffer = 0;
+	}
 	return (1);
 }
 
@@ -57,7 +65,7 @@ int	print_string(int fd, t_printf_arg *arg, va_list *args)
 	return (k_putstr_fd(str, fd));
 }
 
-int	sn_print_string(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+int	sn_print_string(char **buffer, size_t *size, t_printf_arg *arg, va_list *args)
 {
 	char	*str;
 	size_t	len;
@@ -68,10 +76,8 @@ int	sn_print_string(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
 		str = "(null)";
 	len = k_strlen(str);
 	if (arg->flags & FLAG_IS_PRECISION && arg->precision < (int)len)
-		return (k_putnstr_s(str, arg->precision, buffer, size));
-	else
-		k_strlcpy(buffer, str, size);
-	if (len > size - 1)
-		return (size - 1);
-	return (len);
+		len = arg->precision;
+	int ret = k_putnstr_s(str, len, *buffer, *size);
+	sn_advance_buffer(buffer, size, ret);
+	return (ret);
 }

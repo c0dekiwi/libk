@@ -19,6 +19,22 @@
 
 #include "k_printf.h"
 
+size_t	sn_advance_buffer(char **buffer, size_t *size, size_t n)
+{
+	if (!buffer || !size)
+		return (0);
+	if (!*size)
+		return (n);
+	if (n <= *size - 1)
+	{
+		*buffer += n;
+		*size -= n;
+	}
+	else
+		*size = 0;
+	return (n);
+}
+
 void	get_width_and_precision(t_printf_arg *arg, va_list *args)
 {
 	if (arg->width == -1)

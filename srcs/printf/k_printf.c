@@ -22,8 +22,9 @@
 char	*k_strncpy(char *dest, char *src, size_t n);
 
 int		parse_arg(char **format, t_printf_arg *arg);
-int		sn_print_arg(char *buffer, size_t size, t_printf_arg *arg, va_list *args);
 int		print_arg(int fd, t_printf_arg *arg, va_list *args);
+int		sn_print_arg(char **buffer, size_t *size, t_printf_arg *arg, va_list *args);
+int		sn_print_none(char **buffer, size_t *size, t_printf_arg *arg);
 
 //	printf(
 //		"ARG: %s\n"
@@ -84,12 +85,16 @@ int	k_fprintf(int fd, char *format, ...)
 	return (ret);
 }
 
-//#include <stdio.h>
+#include <stdio.h>
+#include "libk.h"
 int	k_snprintf(char *buffer, size_t size, char *format, ...)
 {
 	va_list			args;
 	int				ret;
 	t_printf_arg	arg;
+
+//	char *ob = buffer;
+//	size_t os = size;
 
 	if (!buffer || !format || !size)
 		return (0);
@@ -101,28 +106,30 @@ int	k_snprintf(char *buffer, size_t size, char *format, ...)
 		while (format[i] && format[i] != K_PRINTF_ESC_CHAR)
 			++i;
 //		printf("%zu %d %zu\n", size, ret, i);
-		if (ret + i >= size - 1)
-		{
-//			printf("%zu %d\n", size, ret);
-			k_strncpy(&buffer[ret], format, size - ret - 1);
-			ret += size - ret - 1;
-			buffer[ret] = 0;
-			return (ret);
-		}
-		k_strncpy(&buffer[ret], format, i);
-		ret += i;
+		if (i)
+			ret += sn_print_none(&buffer, &size, &(t_printf_arg){.arg = format, .size = i});
 		format += i + !!format[i];
+
 		if (*format)
 		{
 			parse_arg(&format, &arg);
+
+//			k_printf("+-> %p %zu %.*s\n", buffer, size, arg.size, arg.arg);
+
 			if (arg.format == E_FORMAT_LOG)
 				*((int *)va_arg(args, int *)) = ret;
 			else
-				ret += sn_print_arg(&buffer[ret], size - ret, &arg, &args);
+				ret += sn_print_arg(&buffer, &size, &arg, &args);
+
+//			if (size)
+//				k_printf("+-> %p %zu %d [%.*s]\n\n", buffer, size, ret, (int)os, ob);
+//			else
+//				k_printf("+-> Size ended\n\n");
 		}
 	}
 //	printf("%d\n", ret);
-	buffer[ret] = 0;
+	if (size)
+		*buffer = 0;
 	va_end(args);
 	return (ret);
 }

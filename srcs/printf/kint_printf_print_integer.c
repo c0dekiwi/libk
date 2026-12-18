@@ -31,6 +31,8 @@ char				*k_ultos(unsigned long u, char *buffer, size_t size);
 long long			get_value_i(t_printf_arg_length length, va_list *args);
 unsigned long long	get_value_u(t_printf_arg_length length, va_list *args);
 
+size_t				sn_advance_buffer(char **buffer, size_t *size, size_t n);
+
 void	clean_flags_uint(t_printf_arg *arg)
 {
 	if (arg->flags & FLAG_SIGN)
@@ -66,16 +68,16 @@ int	print_uint(int fd, t_printf_arg *arg, va_list *args)
 	return (ret);
 }
 
-int	sn_print_uint(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+int	sn_print_uint(char **buffer, size_t *size, t_printf_arg *arg, va_list *args)
 {
 	unsigned long long	val;
 	int					ret;
 
 	clean_flags_uint(arg);
 	val = get_value_u(arg->length, args);
-	k_ultos(val, buffer, size);
+	k_ultos(val, *buffer, *size);
 	ret = k_unbrlen(val);
-	if ((size_t)ret > size - 1) ret = size - 1;
+	sn_advance_buffer(buffer, size, ret);
 	return (ret);
 }
 
@@ -89,15 +91,15 @@ int	print_int(int fd, t_printf_arg *arg, va_list *args)
 	return (k_putnbr_fd(val, fd));
 }
 
-int	sn_print_int(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+int	sn_print_int(char **buffer, size_t *size, t_printf_arg *arg, va_list *args)
 {
 	long long	val;
 	int			ret;
 
 	clean_flags_uint(arg);
 	val = get_value_i(arg->length, args);
-	k_ltos(val, buffer, size);
+	k_ltos(val, *buffer, *size);
 	ret = k_nbrlen(val);
-	if ((size_t)ret > size - 1) ret = size - 1;
+	sn_advance_buffer(buffer, size, ret);
 	return (ret);
 }

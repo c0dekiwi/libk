@@ -17,6 +17,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <stdio.h>
+
 #include "k_printf.h"
 
 bool				k_islower(int c);
@@ -70,10 +72,16 @@ int	print_octal(int fd, t_printf_arg *arg, va_list *args)
 	return (print_based(fd, arg, val, K_PRINTF_OCT, "0"));
 }
 
-int	sn_print_octal(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+int	sn_print_octal(char **buffer, size_t *size, t_printf_arg *arg, va_list *args)
 {
+	unsigned long long	val;
+
 	(void)buffer; (void)size; (void) arg; (void) args;
-	return (0);
+	clean_flags_uint(arg);
+	val = get_value_u(arg->length, args);
+
+	printf("STUB: %%o\n");
+	return (k_unbrlen_base(val, K_PRINTF_OCT));
 }
 
 // '-' '+' ' ' '#' '0'
@@ -88,10 +96,16 @@ int	print_hex(int fd, t_printf_arg *arg, va_list *args)
 	return (print_based(fd, arg, val, K_PRINTF_UHEX, "0x"));
 }
 
-int	sn_print_hex(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+int	sn_print_hex(char **buffer, size_t *size, t_printf_arg *arg, va_list *args)
 {
+	unsigned long long	val;
+
 	(void)buffer; (void)size; (void) arg; (void) args;
-	return (0);
+	clean_flags_uint(arg);
+	val = get_value_u(arg->length, args);
+
+	printf("STUB: %%x\n");
+	return (k_unbrlen_base(val, K_PRINTF_LHEX));
 }
 
 // '-' '+' ' ' '0'
@@ -109,8 +123,14 @@ int	print_pointer(int fd, t_printf_arg *arg, va_list *args)
 	return (print_based(fd, arg, val, K_PRINTF_LHEX, "0x"));
 }
 
-int	sn_print_pointer(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+int	sn_print_pointer(char **buffer, size_t *size, t_printf_arg *arg, va_list *args)
 {
+	unsigned long long	val;
+
 	(void)buffer; (void)size; (void) arg; (void) args;
-	return (0);
+	clean_flags_uint(arg);
+	val = get_value_u(E_LEN_LONGERF, args);
+
+	printf("STUB: %%p\n");
+	return (k_unbrlen_base(val, K_PRINTF_LHEX));
 }

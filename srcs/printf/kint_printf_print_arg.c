@@ -21,6 +21,7 @@
 
 int		k_putchar_fd(char c, int fd);
 char	*k_strncpy(char *dest, char *src, size_t n);
+size_t	k_strnlen(char *str, size_t maxlen);
 void	get_width_and_precision(t_printf_arg *arg, va_list *args);
 
 int		print_char(int fd, t_printf_arg *arg, va_list *args);
@@ -31,21 +32,25 @@ int		print_octal(int fd, t_printf_arg *arg, va_list *args);
 int		print_hex(int fd, t_printf_arg *arg, va_list *args);
 int		print_pointer(int fd, t_printf_arg *arg, va_list *args);
 
-int		sn_print_char(char *buffer, size_t size, t_printf_arg *arg, va_list *args);
-int		sn_print_string(char *buffer, size_t size, t_printf_arg *arg, va_list *args);
-int		sn_print_int(char *buffer, size_t size, t_printf_arg *arg, va_list *args);
-int		sn_print_uint(char *buffer, size_t size, t_printf_arg *arg, va_list *args);
-int		sn_print_octal(char *buffer, size_t size, t_printf_arg *arg, va_list *args);
-int		sn_print_hex(char *buffer, size_t size, t_printf_arg *arg, va_list *args);
-int		sn_print_pointer(char *buffer, size_t size, t_printf_arg *arg, va_list *args);
+int		sn_print_char   (char **buffer, size_t *size, t_printf_arg *arg, va_list *args);
+int		sn_print_string (char **buffer, size_t *size, t_printf_arg *arg, va_list *args);
+int		sn_print_int    (char **buffer, size_t *size, t_printf_arg *arg, va_list *args);
+int		sn_print_uint   (char **buffer, size_t *size, t_printf_arg *arg, va_list *args);
+int		sn_print_octal  (char **buffer, size_t *size, t_printf_arg *arg, va_list *args);
+int		sn_print_hex    (char **buffer, size_t *size, t_printf_arg *arg, va_list *args);
+int		sn_print_pointer(char **buffer, size_t *size, t_printf_arg *arg, va_list *args);
 
-int	sn_print_none(char *buffer, size_t size, t_printf_arg *arg)
+size_t	sn_advance_buffer(char **buffer, size_t *size, size_t n);
+
+int		k_putnstr_s(char *str, size_t n, char *buffer, size_t size);
+
+int	sn_print_none(char **buffer, size_t *size, t_printf_arg *arg)
 {
-	size_t	n;
-
-	n = arg->size < size ? arg->size : size;
-	k_strncpy(buffer, arg->arg, n);
-	return (n);
+	if (!size)
+		return (arg->size);
+	k_putnstr_s(arg->arg, arg->size, *buffer, *size);
+	sn_advance_buffer(buffer, size, arg->size);
+	return (arg->size);
 }
 
 int	print_none(int fd, t_printf_arg *arg)
@@ -79,7 +84,7 @@ int	print_arg(int fd, t_printf_arg *arg, va_list *args)
 	return (0);
 }
 
-int	sn_print_arg(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
+int	sn_print_arg(char **buffer, size_t *size, t_printf_arg *arg, va_list *args)
 {
 	if (!buffer || !size)
 		return (0);
@@ -104,7 +109,9 @@ int	sn_print_arg(char *buffer, size_t size, t_printf_arg *arg, va_list *args)
 		return (0);
 	if (arg->format == E_FORMAT_ESC)
 	{
-		*buffer = '%';
+		if (*size > 1)
+			**buffer = '%';
+		sn_advance_buffer(buffer, size, 1);
 		return (1);
 	}
 	return (0);

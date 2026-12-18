@@ -53,10 +53,10 @@ int	k_putnstr(char *str, size_t n)
 int	k_putnstr_s(char *str, size_t n, char *buffer, size_t size)
 {
 	if (!size)
-		return (k_strlen(str));
+		return (k_strnlen(str, n));
 	if (n < size - 1)
 		k_strncpy(buffer, str, n);
 	else
 		k_strncpy(buffer, str, size - 1);
-	return (n);
+	return (k_strnlen(str, n));
 }
