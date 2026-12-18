@@ -72,13 +72,19 @@ int	sn_print_based(char **buffer, size_t *size, t_printf_arg *arg,
 		unsigned long long val, char *base, char *hash)
 {
 	int	ret;
+	int	tmp;
 
 	ret = 0;
 	if (arg->flags & FLAG_HASH)
-		ret += k_putstr_s(*buffer, *size, hash);
+	{
+		tmp = k_putstr_s(*buffer, *size, hash);
+		sn_advance_buffer(buffer, size, tmp);
+		ret += tmp;
+	}
 	k_ultos_base(*buffer, *size, val, base);
-	ret += k_unbrlen_base(val, base);
-	sn_advance_buffer(buffer, size, ret);
+	tmp = k_unbrlen_base(val, base);
+	sn_advance_buffer(buffer, size, tmp);
+	ret += tmp;
 	return (ret);
 }
 
@@ -147,5 +153,6 @@ int	sn_print_pointer(char **buffer, size_t *size, t_printf_arg *arg, va_list *ar
 
 	clean_flags_uint(arg);
 	val = get_value_u(E_LEN_LONGERF, args);
+	arg->flags |= FLAG_HASH;
 	return (sn_print_based(buffer, size, arg, val, K_PRINTF_LHEX, "0x"));
 }
