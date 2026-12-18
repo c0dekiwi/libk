@@ -27,6 +27,8 @@ size_t	k_baselen(char *base)
 	size_t	baselen;
 	size_t	i;
 
+	if (!base)
+		return (0);
 	baselen = 0;
 	while (base[baselen])
 	{
