@@ -97,3 +97,67 @@ int	k_atoi(char *str)
 {
 	return ((int)k_atol(str));
 }
+
+unsigned long	k_atoul(char *str)
+{
+	unsigned long	n;
+	unsigned long	tmp;
+
+	while (k_isspace(*str))
+		++str;
+	while (*str == '-' || *str == '+')
+		++str;
+	n = 0;
+	while (k_isdigit(*str))
+	{
+		tmp = n * 10 + (*(str++) - '0');
+		if (tmp < n)
+		{
+			errno = EOVERFLOW;
+			return (-1);
+		}
+		n = tmp;
+	}
+	return (n);
+}
+
+unsigned int	k_atou(char *str)
+{
+	return ((int)k_atoul(str));
+}
+
+unsigned long	k_atoul_base(char *str, char *base)
+{
+	long	n;
+	long	tmp;
+	size_t	blen;
+	char	*bind;
+
+	blen = k_baselen(base);
+	if (!blen)
+	{
+		errno = EINVAL;
+		return (-1);
+	}
+	while (k_isspace(*str))
+		++str;
+	while (*str == '-' || *str == '+')
+		++str;
+	n = 0;
+	for (bind = k_strchr(base, *str); *str && bind; bind = k_strchr(base, *(++str)))
+	{
+		tmp = n * blen + (long)(bind - base);
+		if (tmp < n)
+		{
+			errno = EOVERFLOW;
+			return (-1);
+		}
+		n = tmp;
+	}
+	return (n);
+}
+
+unsigned int	k_atou_base(char *str, char *base)
+{
+	return ((int)k_atoul_base(str, base));
+}
