@@ -25,7 +25,7 @@ int	k_putnbr_fd(int fd, long n)
 
 	r = 0;
 	if (n / 10)
-		r += k_putnbr_fd(n / 10, fd);
+		r += k_putnbr_fd(fd, n / 10);
 	else if (n < 0)
 		r += write(fd, "-", 1);
 	if (n < 0)
@@ -41,17 +41,17 @@ int	k_putunbr_fd(int fd, unsigned long n)
 
 	r = 0;
 	if (n / 10)
-		r += k_putunbr_fd(n / 10, fd);
+		r += k_putunbr_fd(fd, n / 10);
 	r += write(fd, (char []){'0' + n % 10}, 1);
 	return (r);
 }
 
 int	k_putnbr(long n)
 {
-	return (k_putnbr_fd(n, 1));
+	return (k_putnbr_fd(1, n));
 }
 
 int	k_putunbr(unsigned long n)
 {
-	return (k_putunbr_fd(n, 1));
+	return (k_putunbr_fd(1, n));
 }

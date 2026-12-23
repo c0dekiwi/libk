@@ -57,14 +57,14 @@ int	print_uint(int fd, t_printf_arg *arg, va_list *args)
 		pre = arg->precision;
 	if (!(arg->flags & FLAG_LEFT_JUSTIFY)
 		&& arg->flags & FLAG_IS_WIDTH && arg->width > pre)
-		ret += k_putnchar_fd(' ' + ('0' - ' ') * !!(arg->flags & FLAG_ZERO),
-				arg->width - pre, fd);
+		ret += k_putnchar_fd(fd, ' ' + ('0' - ' ') * !!(arg->flags & FLAG_ZERO),
+				arg->width - pre);
 	if (arg->flags & FLAG_IS_PRECISION && arg->precision > len)
-		ret += k_putnchar_fd('0', arg->precision - len, fd);
-	ret += k_putunbr_fd(val, fd);
+		ret += k_putnchar_fd(fd, '0', arg->precision - len);
+	ret += k_putunbr_fd(fd, val);
 	if (arg->flags & FLAG_LEFT_JUSTIFY
 		&& arg->flags & FLAG_IS_WIDTH && arg->width > pre)
-		ret += k_putnchar_fd(' ', arg->width - pre, fd);
+		ret += k_putnchar_fd(fd, ' ', arg->width - pre);
 	return (ret);
 }
 
@@ -88,7 +88,7 @@ int	print_int(int fd, t_printf_arg *arg, va_list *args)
 
 	clean_flags_uint(arg);
 	val = get_value_i(arg->length, args);
-	return (k_putnbr_fd(val, fd));
+	return (k_putnbr_fd(fd, val));
 }
 
 int	sn_print_int(char **buffer, size_t *size, t_printf_arg *arg, va_list *args)

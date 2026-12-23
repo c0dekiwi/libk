@@ -25,12 +25,12 @@ int	k_puthex_fd(int fd, unsigned long h)
 
 	r = 0;
 	if (h >> 4)
-		r += k_puthex_fd(h >> 4, fd);
+		r += k_puthex_fd(fd, h >> 4);
 	r += write(fd, &"0123456789abcdef"[h & 0xf], 1);
 	return (r);
 }
 
 int	k_puthex(unsigned long h)
 {
-	return (k_puthex_fd(h, 1));
+	return (k_puthex_fd(1, h));
 }

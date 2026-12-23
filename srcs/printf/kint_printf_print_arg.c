@@ -80,7 +80,7 @@ int	print_arg(int fd, t_printf_arg *arg, va_list *args)
 	if (arg->format == E_FORMAT_LOG)
 		return (0);
 	if (arg->format == E_FORMAT_ESC)
-		return (k_putchar_fd('%', fd));
+		return (k_putchar_fd(fd, '%'));
 	return (0);
 }
 
